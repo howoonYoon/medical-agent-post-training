@@ -1,0 +1,14 @@
+# Step 1 model downloader only (Python 3.10+).
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6; platform_system == "Windows"
+filelock==4.1.0
+fsspec==2026.9.0
+huggingface-hub==0.36.2
+idna==3.21
+packaging==26.4
+PyYAML==6.0.4
+requests==2.34.2
+tqdm==4.70.1
+typing-extensions==4.16.0
+urllib3==2.8.0
