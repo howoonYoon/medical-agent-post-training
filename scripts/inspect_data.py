@@ -4,18 +4,17 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import sys
 
 
-CODING_FIELDS = {
-    "Observation": "code",
-    "Condition": "code",
-    "MedicationRequest": "medicationCodeableConcept",
-    "Encounter": "type",
-}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from medagent.data.source import (
+    CODING_FIELDS, DEFAULT_SOURCE_URL, discover_files, fhir_root, fields, items, load_document,
+    resource_entries, write_json,
+)
+
 SUBJECT_TYPES = set(CODING_FIELDS)
 SAMPLE_LIMITS = dict.fromkeys(SUBJECT_TYPES, 2) | {"Patient": 1}
 REFERENCE_PATTERNS = {
@@ -60,34 +59,6 @@ def date_shape(value):
     return "datetime_no_offset" + fraction
 
 
-def items(value):
-    return value if isinstance(value, list) else []
-
-
-def fields(value):
-    return value if isinstance(value, dict) else {}
-
-
-def resource_entries(document, issues):
-    """Yield valid immediate entries and count malformed entries separately."""
-    if document["resourceType"] != "Bundle":
-        yield {"resource": document}
-        return
-    entries = document.get("entry", [])
-    if not isinstance(entries, list):
-        issues["invalid_bundle_entry_array"] += 1
-        return
-    for entry in entries:
-        resource = fields(fields(entry).get("resource"))
-        kind = resource.get("resourceType")
-        if isinstance(kind, str) and kind:
-            yield entry
-        elif isinstance(entry, dict) and "resource" not in entry and ("request" in entry or "response" in entry):
-            issues["request_or_response_without_resource"] += 1
-        else:
-            issues["missing_or_invalid_entry_resource"] += 1
-
-
 def count_codings(concept, counts):
     for coding in items(fields(concept).get("coding")):
         system, code = fields(coding).get("system"), fields(coding).get("code")
@@ -123,27 +94,6 @@ def summarize_resource(resource, value_shapes, date_shapes, coding_counts, secti
         date_shapes[f"issued: {date_shape(resource['issued'])}"] += 1
 
 
-def write_json(path, report):
-    with path.open("x", encoding="utf-8", newline="\n") as output:
-        json.dump(report, output, ensure_ascii=True, indent=2, sort_keys=True)
-        output.write("\n")
-
-
-def discover_files(root):
-    directory_counts = Counter()
-    paths = []
-
-    def raise_walk_error(error):
-        raise error
-
-    for directory, _, files in os.walk(root, onerror=raise_walk_error):
-        relative = Path(directory).relative_to(root).as_posix()
-        json_files = [name for name in files if name.lower().endswith(".json")]
-        directory_counts[relative] = len(json_files)
-        paths.extend(Path(directory) / name for name in json_files)
-    return sorted(paths), directory_counts
-
-
 def inspect(root, limit=None, keep_manifest=False, keep_sample=False, top_codes=20):
     paths, directories = discover_files(root)
     selected = paths[:limit]
@@ -166,10 +116,8 @@ def inspect(root, limit=None, keep_manifest=False, keep_sample=False, top_codes=
         if keep_manifest:
             manifest_files.append({"path": path.relative_to(root).as_posix(), "sha256": hashlib.sha256(contents).hexdigest()})
         try:
-            document = json.loads(contents)
-            kind = fields(document).get("resourceType")
-            if not isinstance(kind, str) or not kind:
-                raise ValueError("missing or invalid top-level resourceType")
+            document = load_document(contents)
+            kind = document["resourceType"]
         except (ValueError, RecursionError) as error:
             errors[type(error).__name__] += 1
             location = f" at line {error.lineno}, column {error.colno}" if isinstance(error, json.JSONDecodeError) else ""
@@ -269,11 +217,11 @@ def main():
     parser.add_argument("--limit", type=positive, help="Inspect at most this many JSON files in sorted path order")
     parser.add_argument("--top-codes", type=positive, default=20, help="Maximum coding pairs per field (default: 20)")
     parser.add_argument("--manifest", type=Path, help="Write a private manifest with relative filenames and SHA-256 hashes")
-    parser.add_argument("--source-url", default="https://synthetichealth.github.io/downloads.html", help="Synthea provenance URL for the manifest")
+    parser.add_argument("--source-url", default=DEFAULT_SOURCE_URL, help="Synthea provenance URL for the manifest")
     parser.add_argument("--acquired-on", help="Known Synthea acquisition date for the manifest (YYYY-MM-DD)")
     parser.add_argument("--sample", type=Path, help="Write one small private synthetic FHIR collection with raw field values")
     args = parser.parse_args()
-    root = args.data_dir or Path(os.environ.get("SYNTHEA_FHIR_DIR") or (Path(os.environ.get("MEDAGENT_DATA_ROOT") or "datasets") / "synthea/fhir"))
+    root = args.data_dir or fhir_root()
     if not root.is_dir():
         parser.error(f"FHIR JSON directory not found: {root}")
     root = root.resolve()
