@@ -10,6 +10,7 @@ https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/cuda-cudart-12.4.12
 https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/libcublas-12.4.5.8-0.tar.bz2#1ca600f8d1329496d8c21c904be007dc
 https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/libcusparse-12.3.1.170-0.tar.bz2#e5d6c740f6a6a6fb28f71cbabef7a613
 https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/cuda-cudart-dev-12.4.127-0.tar.bz2#bc7ea111245c8da173029964f2098084
+https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/cuda-cudart-static-12.4.127-0.tar.bz2#5497a702fba55380e82f853028742953
 https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/libcublas-dev-12.4.5.8-0.tar.bz2#3f4a986f221f132d77d5b421fda721c0
 https://conda.anaconda.org/nvidia/label/cuda-12.4.1/linux-64/libcusparse-dev-12.3.1.170-0.tar.bz2#3d3f81963e5a36e2b66fa2e5b31cb304
 https://conda.anaconda.org/conda-forge/noarch/kernel-headers_linux-64-3.10.0-he073ed8_18.conda#ad8527bf134a90e1c9ed35fa0b64318c

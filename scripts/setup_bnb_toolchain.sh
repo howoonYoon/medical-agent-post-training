@@ -10,6 +10,13 @@ venv=${MEDAGENT_SFT_VENV:-$base/sft-cu124-venv}
 bootstrap=${MEDAGENT_BOOTSTRAP_PYTHON:-$(command -v python)}
 conda_bin=${CONDA_EXE:-conda}
 toolchain_lock="$repo/configs/bnb-cu124-linux-64.explicit.txt"
+export CONDA_PKGS_DIRS="${CONDA_PKGS_DIRS:-$base/conda_pkgs}"
+
+if [[ ! -r $toolchain_lock ]]; then
+  printf 'Missing explicit Conda package list: %s\n' "$toolchain_lock" >&2
+  exit 1
+fi
+mkdir -p "$base"
 
 if [[ ! -d $prefix/conda-meta ]]; then
   if [[ -e $prefix || -L $prefix ]]; then
@@ -20,14 +27,21 @@ if [[ ! -d $prefix/conda-meta ]]; then
     printf 'The pinned bitsandbytes toolchain targets Linux x86_64.\n' >&2
     exit 1
   fi
-  if [[ ! -r $toolchain_lock ]]; then
-    printf 'Missing explicit Conda package list: %s\n' "$toolchain_lock" >&2
-    exit 1
-  fi
   mkdir -p "$(dirname -- "$prefix")"
   # @EXPLICIT keeps large channel indexes and dependency solving off the login node.
-  CONDA_PKGS_DIRS="${CONDA_PKGS_DIRS:-$base/conda_pkgs}" \
-    "$conda_bin" create --yes --prefix "$prefix" --no-default-packages --file "$toolchain_lock"
+  "$conda_bin" create --yes --prefix "$prefix" --no-default-packages --file "$toolchain_lock"
+elif [[ ! -s $prefix/lib/libcudadevrt.a || ! -s $prefix/lib/libcudart_static.a ]]; then
+  # Older copies of this toolchain lack the archives needed by nvcc's compiler check.
+  static_package=$(grep -E '/cuda-cudart-static-[0-9]+\.[0-9]+\.[0-9]+-[0-9]+\.tar\.bz2#[0-9a-f]{32}$' "$toolchain_lock")
+  static_lock=$(mktemp "$base/bnb-cudart-static-XXXXXXXX")
+  trap 'rm -f -- "$static_lock"' EXIT
+  printf '@EXPLICIT\n%s\n' "$static_package" > "$static_lock"
+  "$conda_bin" install --yes --prefix "$prefix" --file "$static_lock"
+fi
+
+if [[ ! -s $prefix/lib/libcudadevrt.a || ! -s $prefix/lib/libcudart_static.a ]]; then
+  printf 'Missing CUDA static runtime libraries in %s/lib.\n' "$prefix" >&2
+  exit 1
 fi
 
 prefix=$(cd -- "$prefix" && pwd -P)
