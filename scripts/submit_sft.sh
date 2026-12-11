@@ -14,7 +14,16 @@ if [[ ${1:-} == --beaker-smoke ]]; then
   export MEDAGENT_REPO="$PWD"
   export MEDAGENT_DATA_ROOT="${MEDAGENT_DATA_ROOT:-/SAN/ioo/HORIZON/howoon/data}"
   site_base="$MEDAGENT_DATA_ROOT/medical-agent-post-training"
-  export MEDAGENT_SFT_PYTHON="${MEDAGENT_SFT_PYTHON:-$site_base/sft-cu124-venv/bin/python}"
+  if [[ ${3:-} == a100_80 ]]; then
+    a100_venv="$site_base/sft-cu124-sm80-venv"
+    export MEDAGENT_SFT_PYTHON="$a100_venv/bin/python"
+    if [[ ! -x $MEDAGENT_SFT_PYTHON || ! -s $a100_venv/bnb_toolchain.path ]]; then
+      printf 'Run bash scripts/setup_sft_a100.sh before submitting an A100 smoke job.\n' >&2
+      exit 1
+    fi
+  else
+    export MEDAGENT_SFT_PYTHON="${MEDAGENT_SFT_PYTHON:-$site_base/sft-cu124-venv/bin/python}"
+  fi
   export SFT_DATA_DIR="${SFT_DATA_DIR:-$site_base/processed/sft-AsKYDav1/full}"
   export QWEN_MODEL_DIR="${QWEN_MODEL_DIR:-$site_base/model_cache/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}"
 fi
