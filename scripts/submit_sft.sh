@@ -3,8 +3,9 @@
 #$ -cwd
 #$ -j y
 #$ -l gpu=true
+#$ -l tmem=16G
 #$ -l h_rt=03:30:00
-# Select the site's GPU model, single-GPU allocation, and any queue-specific resources with qsub.
+# Select a GPU type and override resource defaults through qsub when needed.
 set -euo pipefail
 
 : "${MEDAGENT_DATA_ROOT:?Set the SAN data root}"

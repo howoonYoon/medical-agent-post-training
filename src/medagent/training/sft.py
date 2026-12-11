@@ -133,7 +133,7 @@ def train(args, experiment, config):
             manifest.update(identity=identity, status="running", model_path=str(model_path), precision=precision, dependencies=dependencies,
                             dataset_manifest_sha256=bundle.manifest_sha, token_report=report, resume_from=str(checkpoint) if checkpoint else None,
                             resumed_from_step=from_step, effective_batch=config["microbatch"] * config["gradient_accumulation"],
-                            gpu_name=torch.cuda.get_device_name(0))
+                            gpu_name=torch.cuda.get_device_name())
             atomic_json(manifest_path, manifest)
             atomic_json(run / "effective_config.json", config)
             _print({"event": "preflight", "experiment": experiment, "run": str(run), "cohort": report, "precision": precision,
@@ -154,7 +154,7 @@ def train(args, experiment, config):
                 _print(manifest)
                 return 0
             set_seed(config["seed"])
-            torch.cuda.reset_peak_memory_stats(0)
+            torch.cuda.reset_peak_memory_stats()
             model = new_adapter(load_base(model_path, config, dtype), config)
             update_params = {name: value for name, value in model.named_parameters() if value.requires_grad}
             trainable, total = model.get_nb_trainable_parameters()
@@ -175,8 +175,8 @@ def train(args, experiment, config):
             def update_progress(step):
                 counters.update(optimizer_steps=step, runtime_seconds=prior_seconds + monotonic() - launched)
                 return {**counters, "non_padding_tokens_per_second": counters["non_padding_tokens"] / max(counters["runtime_seconds"], 1e-9),
-                        "peak_gpu_allocated_bytes": max(previous_peak, torch.cuda.max_memory_allocated(0)),
-                        "peak_gpu_reserved_bytes": max(previous_reserved, torch.cuda.max_memory_reserved(0))}
+                        "peak_gpu_allocated_bytes": max(previous_peak, torch.cuda.max_memory_allocated()),
+                        "peak_gpu_reserved_bytes": max(previous_reserved, torch.cuda.max_memory_reserved())}
 
             class MeasuredSFTTrainer(SFTTrainer):
                 def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):

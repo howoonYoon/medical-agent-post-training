@@ -51,8 +51,9 @@ def load_base(path, config, dtype):
 
     quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=config["quant_type"],
                                       bnb_4bit_use_double_quant=config["double_quant"], bnb_4bit_compute_dtype=dtype)
+    # The 4-bit loader defaults to the current CUDA device in the single-GPU allocation.
     model = AutoModelForCausalLM.from_pretrained(path, local_files_only=True, trust_remote_code=False,
-                                              use_safetensors=True, dtype=dtype, device_map={"": 0},
+                                              use_safetensors=True, dtype=dtype,
                                               quantization_config=quantization, attn_implementation="sdpa")
     if not getattr(model, "is_loaded_in_4bit", False):
         raise ValueError("base did not load in 4-bit mode")
