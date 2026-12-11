@@ -146,8 +146,10 @@ def _smoke_subset(bundle, indexes, limit, seed):
 def prepare_tokens(bundle, tokenizer, config):
     limit = config["max_length"]
     encoded = {key: [tokenize_trajectory(tokenizer, row) for row in data] for key, data in bundle.rows.items()}
-    n = len(encoded["e3_train"])
-    fitting = [i for i in range(n) if all(len(encoded[key][i]["input_ids"]) <= limit for key in TRAIN_FILES.values())]
+    pair_lengths = [max(len(clean["input_ids"]), len(aware["input_ids"]))
+                    for clean, aware in zip(encoded["e3_train"], encoded["e4_train"], strict=True)]
+    n = len(pair_lengths)
+    fitting = [i for i, length in enumerate(pair_lengths) if length <= limit]
     train = _smoke_subset(bundle, fitting, config["train_limit"], config["seed"])
     validation = [i for i, row in enumerate(encoded["validation"]) if len(row["input_ids"]) <= limit]
     validation_fitting_count = len(validation)
@@ -161,8 +163,16 @@ def prepare_tokens(bundle, tokenizer, config):
                      "selected": _census(data, bundle.metadata[key], indexes[key], limit)} for key, data in encoded.items()}
     fitting_set = set(fitting)
     excluded = [i for i in range(n) if i not in fitting_set]
+    train_set = set(train)
+    mask_cases = {}
+    for name, (experiment, predicate) in MASK_CASES.items():
+        candidates = [i for i, item in enumerate(bundle.metadata[TRAIN_FILES[experiment]]) if predicate(item)]
+        mask_cases[name] = {"candidate_pairs": len(candidates),
+                            "minimum_pair_tokens": min((pair_lengths[i] for i in candidates), default=None),
+                            "within_context_pairs": sum(i in fitting_set for i in candidates),
+                            "selected_pairs": sum(i in train_set for i in candidates)}
     report = {"max_length": limit, "matched_pairs_excluded": n - len(fitting),
               "excluded_training_families": Counter(bundle.metadata["e3_train"][i]["family"] for i in excluded),
               "excluded_validation_over_context": len(encoded["validation"]) - validation_fitting_count,
-              "cohort_sha256": stable_id(bundle.manifest_sha, indexes), "datasets": reports}
+              "cohort_sha256": stable_id(bundle.manifest_sha, indexes), "datasets": reports, "mask_case_coverage": mask_cases}
     return selected, indexes, report

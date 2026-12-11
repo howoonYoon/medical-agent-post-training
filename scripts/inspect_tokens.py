@@ -26,12 +26,14 @@ def main():
     tokenizer = load_tokenizer(model_directory(args.model_dir, config, args.model_report))
     bundle = load_dataset(args.data_dir)
     _, selected, report = prepare_tokens(bundle, tokenizer, config)
+    missing = [name for name, coverage in report["mask_case_coverage"].items() if not coverage["selected_pairs"]]
+    if missing:
+        print(json.dumps({"status": "missing_mask_cases", "missing_cases": missing, "token_report": report}, indent=2))
+        return 1
     details = {}
     for name, (experiment, predicate) in MASK_CASES.items():
         key = TRAIN_FILES[experiment]
-        index = next((index for index in selected[key] if predicate(bundle.metadata[key][index])), None)
-        if index is None:
-            raise ValueError(f"no eligible trajectory to verify the {name} mask at the selected context length")
+        index = next(index for index in selected[key] if predicate(bundle.metadata[key][index]))
         details[name] = tokenize_trajectory(tokenizer, bundle.rows[key][index], debug=True)
     padded = pad_examples(list(details.values()), tokenizer.pad_token_id)
     if any(mask == 0 and label != IGNORE for masks, labels in zip(padded["attention_mask"], padded["labels"], strict=True)
@@ -43,7 +45,8 @@ def main():
     print(json.dumps({"status": "ok", "cases": {name: {"tokens": len(item["input_ids"]), "supervised": sum(label != IGNORE for label in item["labels"]),
                                                         "assistant_turns": len(item["assistant_spans"])} for name, item in details.items()},
                       "pad_id": tokenizer.pad_token_id, "eos_id": tokenizer.eos_token_id, "token_report": report}, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -110,6 +110,19 @@ class TokenAndDatasetTests(unittest.TestCase):
         for row in filtered["e4_train"]:
             self.assertEqual(row["labels"][-2], self.tokenizer.eos_token_id)
 
+    def test_mask_coverage_reports_required_matched_pair_length(self):
+        _, _, report = prepare_tokens(self.bundle, self.tokenizer, validate_config({"max_length": 16000}))
+        multi = report["mask_case_coverage"]["multi_step"]
+        self.assertGreater(multi["candidate_pairs"], 0)
+        minimum = multi["minimum_pair_tokens"]
+        _, _, tight = prepare_tokens(self.bundle, self.tokenizer, validate_config({"max_length": minimum - 1}))
+        excluded = tight["mask_case_coverage"]["multi_step"]
+        self.assertEqual(excluded["minimum_pair_tokens"], minimum)
+        self.assertEqual(excluded["within_context_pairs"], 0)
+        self.assertEqual(excluded["selected_pairs"], 0)
+        _, _, fitting = prepare_tokens(self.bundle, self.tokenizer, validate_config({"max_length": minimum}))
+        self.assertGreater(fitting["mask_case_coverage"]["multi_step"]["selected_pairs"], 0)
+
     def test_hidden_fields_and_checksums_fail_validation(self):
         path = self.output / "e3_train.jsonl"
         original = path.read_bytes()

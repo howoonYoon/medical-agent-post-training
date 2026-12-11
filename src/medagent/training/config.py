@@ -7,7 +7,7 @@ from pathlib import Path
 EXPERIMENTS = {"e3": "clean_sft", "e4": "failure_sft"}
 DEFAULTS = {
     "model_id": "Qwen/Qwen3-1.7B", "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-    "seed": 42, "max_length": 2048, "quant_type": "nf4", "double_quant": True, "compute_dtype": "auto",
+    "seed": 42, "max_length": 4096, "quant_type": "nf4", "double_quant": True, "compute_dtype": "auto",
     "lora_rank": 16, "lora_alpha": 32, "lora_dropout": 0.05, "target_modules": "all-linear",
     "learning_rate": 1e-4, "epochs": 1, "microbatch": 1, "eval_batch": 1, "gradient_accumulation": 8,
     "gradient_checkpointing": True, "optimizer": "adamw_torch", "scheduler": "linear", "warmup_ratio": 0.03,
