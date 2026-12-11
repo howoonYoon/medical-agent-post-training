@@ -52,10 +52,14 @@ for binary in nvcc cmake x86_64-conda-linux-gnu-g++; do
   fi
 done
 
+build_bnb=1
+if [[ -n ${MEDAGENT_BNB_WHEEL:-} ]]; then
+  build_bnb=0
+fi
 PATH="$prefix/bin:$PATH" LD_LIBRARY_PATH="$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
   CUDACXX="$prefix/bin/nvcc" CUDAToolkit_ROOT="$prefix" CMAKE_GENERATOR='Unix Makefiles' \
   CXX="$prefix/bin/x86_64-conda-linux-gnu-g++" CUDAHOSTCXX="$prefix/bin/x86_64-conda-linux-gnu-g++" \
-  MEDAGENT_BOOTSTRAP_PYTHON="$bootstrap" MEDAGENT_SFT_VENV="$venv" MEDAGENT_BUILD_BNB=1 \
+  MEDAGENT_BOOTSTRAP_PYTHON="$bootstrap" MEDAGENT_SFT_VENV="$venv" MEDAGENT_BUILD_BNB="$build_bnb" \
   bash "$repo/scripts/setup_env.sh"
 
 printf '%s\n' "$prefix" > "$venv/bnb_toolchain.path"

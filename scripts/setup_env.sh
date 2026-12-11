@@ -71,7 +71,7 @@ if [[ -n $bnb_wheel ]]; then
 fi
 
 "$python_bin" -m pip install --index-url https://download.pytorch.org/whl/cu124 'torch==2.6.0+cu124'
-if ! "$python_bin" -m pip install "${install_inputs[@]}"; then
+if ! "$python_bin" -m pip install --only-binary=:all: "${install_inputs[@]}"; then
   if [[ -z $bnb_wheel ]]; then
     printf 'If pip could not select bitsandbytes %s, check getconf GNU_LIBC_VERSION. The public Linux wheel needs glibc 2.24+. See the server runbook for MEDAGENT_BUILD_BNB=1.\n' "$bnb_version" >&2
   fi
