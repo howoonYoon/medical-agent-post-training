@@ -8,6 +8,17 @@
 # Select a GPU type and override resource defaults through qsub when needed.
 set -euo pipefail
 
+if [[ ${1:-} == --beaker-smoke ]]; then
+  export SFT_ACTION=smoke SFT_EXPERIMENT="${2:?Select e3 or e4}"
+  export SFT_RUN_ID="smoke-${JOB_ID:?Submit the smoke job with qsub}"
+  export MEDAGENT_REPO="$PWD"
+  export MEDAGENT_DATA_ROOT="${MEDAGENT_DATA_ROOT:-/SAN/ioo/HORIZON/howoon/data}"
+  site_base="$MEDAGENT_DATA_ROOT/medical-agent-post-training"
+  export MEDAGENT_SFT_PYTHON="${MEDAGENT_SFT_PYTHON:-$site_base/sft-cu124-venv/bin/python}"
+  export SFT_DATA_DIR="${SFT_DATA_DIR:-$site_base/processed/sft-AsKYDav1/full}"
+  export QWEN_MODEL_DIR="${QWEN_MODEL_DIR:-$site_base/model_cache/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}"
+fi
+
 : "${MEDAGENT_DATA_ROOT:?Set the SAN data root}"
 : "${MEDAGENT_SFT_PYTHON:?Set the absolute Python from the SFT environment}"
 : "${SFT_DATA_DIR:?Set the verified Step 5 output directory}"
