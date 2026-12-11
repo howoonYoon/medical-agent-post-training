@@ -1,0 +1,8 @@
+base: sft_common.yaml
+settings:
+  train_limit: 48
+  validation_limit: 12
+  max_steps: 6
+  save_steps: 3
+  eval_steps: 3
+  time_budget_seconds: 2700

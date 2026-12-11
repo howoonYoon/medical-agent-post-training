@@ -1,0 +1,27 @@
+settings:
+  model_id: Qwen/Qwen3-1.7B
+  model_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  seed: 42
+  max_length: 2048
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: auto
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: all-linear
+  learning_rate: 0.0001
+  epochs: 1
+  microbatch: 1
+  eval_batch: 1
+  gradient_accumulation: 8
+  gradient_checkpointing: true
+  optimizer: adamw_torch
+  scheduler: linear
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  logging_steps: 1
+  save_steps: 15
+  eval_steps: 15
+  save_total_limit: 3
+  time_budget_seconds: 11700
