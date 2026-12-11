@@ -22,6 +22,10 @@ class ResourceIndex:
         self._patients = index["patients"]
         self._records_path = index_path.with_name(RECORDS_FILENAME)
 
+    @property
+    def patient_ids(self):
+        return tuple(sorted(self._patients))
+
     def get_patient(self, patient_id):
         records = self.get_resources(patient_id, "Patient")
         if len(records) > 1:

@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "train": 500,
+  "validation": 75,
+  "test": 100,
+  "failure_fraction": 0.45,
+  "no_result_fraction": 0.15
+}
