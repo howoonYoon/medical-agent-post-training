@@ -34,14 +34,21 @@ if [[ ${MEDAGENT_BUILD_BNB:-0} == 1 ]]; then
     exit 2
   fi
   build=$(mktemp -d "$base/bnb-build-XXXXXXXX")
-  git clone --depth 1 --branch "$bnb_version" https://github.com/bitsandbytes-foundation/bitsandbytes.git "$build/source"
-  if [[ $(git -C "$build/source" rev-parse HEAD) != b48ecdb3c7fe7bc0c467a015177258b35dfbc3ce ]]; then
-    printf 'Unexpected bitsandbytes source revision.\n' >&2
+  source_dir=${MEDAGENT_BNB_SOURCE_DIR:-$build/source}
+  if [[ -z ${MEDAGENT_BNB_SOURCE_DIR:-} ]]; then
+    git clone --depth 1 --branch "$bnb_version" https://github.com/bitsandbytes-foundation/bitsandbytes.git "$source_dir"
+  fi
+  if ! revision=$(cd -- "$source_dir" && git rev-parse HEAD); then
+    printf 'Could not read the bitsandbytes checkout revision.\n' >&2
+    exit 1
+  fi
+  if [[ $revision != b48ecdb3c7fe7bc0c467a015177258b35dfbc3ce ]]; then
+    printf 'Unexpected bitsandbytes source revision: %s\n' "$revision" >&2
     exit 1
   fi
   CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2} "$python_bin" -m pip wheel --no-deps --wheel-dir "$build/wheels" \
     --config-settings=cmake.define.COMPUTE_BACKEND=cuda --config-settings=cmake.define.CUDA_VERSION=124 \
-    --config-settings="cmake.define.COMPUTE_CAPABILITY=$arch" "$build/source"
+    --config-settings="cmake.define.COMPUTE_CAPABILITY=$arch" "$source_dir"
   shopt -s nullglob
   wheels=("$build"/wheels/bitsandbytes-"$bnb_version"-*.whl)
   shopt -u nullglob
