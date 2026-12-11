@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Batch payload template. Add the site's verified scheduler directives here.
-# Request one GPU (16 GB), a walltime of 03:30:00, and the site's GPU queue/resources.
-# Export the run variables using the site's verified submission mechanism.
+#$ -S /bin/bash
+#$ -cwd
+#$ -j y
+#$ -l gpu=true
+#$ -l h_rt=03:30:00
+# Select the site's GPU model, single-GPU allocation, and any queue-specific resources with qsub.
 set -euo pipefail
 
 : "${MEDAGENT_DATA_ROOT:?Set the SAN data root}"
