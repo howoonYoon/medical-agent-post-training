@@ -9,19 +9,25 @@ prefix=${MEDAGENT_BNB_TOOLCHAIN:-$base/bnb-cu124-toolchain}
 venv=${MEDAGENT_SFT_VENV:-$base/sft-cu124-venv}
 bootstrap=${MEDAGENT_BOOTSTRAP_PYTHON:-$(command -v python)}
 conda_bin=${CONDA_EXE:-conda}
-cuda_channel=nvidia/label/cuda-12.4.1
+toolchain_lock="$repo/configs/bnb-cu124-linux-64.explicit.txt"
 
 if [[ ! -d $prefix/conda-meta ]]; then
   if [[ -e $prefix || -L $prefix ]]; then
     printf 'Toolchain path exists without Conda metadata: %s\n' "$prefix" >&2
     exit 1
   fi
+  if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
+    printf 'The pinned bitsandbytes toolchain targets Linux x86_64.\n' >&2
+    exit 1
+  fi
+  if [[ ! -r $toolchain_lock ]]; then
+    printf 'Missing explicit Conda package list: %s\n' "$toolchain_lock" >&2
+    exit 1
+  fi
   mkdir -p "$(dirname -- "$prefix")"
-  "$conda_bin" create --yes --prefix "$prefix" --override-channels --strict-channel-priority --no-default-packages \
-    -c "$cuda_channel" -c conda-forge \
-    'cuda-nvcc=12.4.131' 'cuda-cudart-dev=12.4.127' 'cuda-driver-dev=12.4.127' \
-    'libcublas-dev=12.4.5.8' 'libcusparse-dev=12.3.1.170' 'libnvjitlink=12.4.127' \
-    'gxx_linux-64=11.4.0' 'sysroot_linux-64=2.17' 'cmake=3.31.8' make
+  # @EXPLICIT keeps large channel indexes and dependency solving off the login node.
+  CONDA_PKGS_DIRS="${CONDA_PKGS_DIRS:-$base/conda_pkgs}" \
+    "$conda_bin" create --yes --prefix "$prefix" --no-default-packages --file "$toolchain_lock"
 fi
 
 prefix=$(cd -- "$prefix" && pwd -P)
