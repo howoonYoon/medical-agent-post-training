@@ -4,10 +4,24 @@ import argparse
 from contextlib import nullcontext
 import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 
 from medagent.training.sft import PAUSED
+
+
+def _run_phase(command, env, log):
+    if log is None:
+        return subprocess.run(command, env=env, check=False).returncode
+
+    with subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          encoding="utf-8", errors="replace") as child:
+        for line in child.stdout:
+            log.write(line)
+            log.flush()
+            print(line, end="", flush=True)
+        return child.wait()
 
 
 def main():
@@ -28,10 +42,10 @@ def main():
         base = Path(env["MEDAGENT_DATA_ROOT"]) / "medical-agent-post-training"
         runs = base / "runs"
         run_id = f"smoke-{job_id}"
-        logs = Path.home() / "medagent-logs"
+        logs = repo / "logs"
         logs.mkdir(parents=True, exist_ok=True)
         log_path = logs / f"smoke-{args.experiment}-{run_id}.log"
-        print(f"Smoke log: {log_path}", flush=True)
+        env["PYTHONUNBUFFERED"] = "1"
 
         env["HF_HOME"] = env.get("HF_HOME") or str(base / "model_cache")
         env["HF_HUB_CACHE"] = env.get("HF_HUB_CACHE") or str(Path(env["HF_HOME"]) / "hub")
@@ -59,17 +73,20 @@ def main():
                "--config", str(repo / "configs/smoke_sft.yaml"),
                "--experiment", args.experiment, "--smoke", *train_args]
     with (log_path.open("a", encoding="utf-8") if log_path else nullcontext()) as log:
-        output = {"stdout": log, "stderr": subprocess.STDOUT if log else None}
-        result = subprocess.run([*command, "--stop-after-step", pause_step], env=env, check=False, **output)
-        if result.returncode == PAUSED:
-            result = subprocess.run([*command, "--resume", "auto", "--expect-resume-step", pause_step],
-                                    env=env, check=False, **output)
+        if log is not None:
+            print(f"Smoke host: {socket.gethostname()}", flush=True)
+            print(f"Smoke log: {log_path}", flush=True)
+        returncode = _run_phase([*command, "--stop-after-step", pause_step], env, log)
+        if returncode == PAUSED:
+            returncode = _run_phase([*command, "--resume", "auto", "--expect-resume-step", pause_step], env, log)
         else:
-            print(f"Smoke phase 1 failed to pause at checkpoint step {pause_step} (exit {result.returncode}).",
-                  file=log or sys.stderr)
-            if result.returncode == 0:
+            message = f"Smoke phase 1 failed to pause at checkpoint step {pause_step} (exit {returncode})."
+            print(message, file=sys.stderr, flush=True)
+            if log is not None:
+                print(message, file=log, flush=True)
+            if returncode == 0:
                 return 1
-    return 128 - result.returncode if result.returncode < 0 else result.returncode
+    return 128 - returncode if returncode < 0 else returncode
 
 
 if __name__ == "__main__":
