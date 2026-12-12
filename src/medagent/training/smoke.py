@@ -28,9 +28,10 @@ def main():
         base = Path(env["MEDAGENT_DATA_ROOT"]) / "medical-agent-post-training"
         runs = base / "runs"
         run_id = f"smoke-{job_id}"
-        logs = runs / "logs"
+        logs = Path.home() / "medagent-logs"
         logs.mkdir(parents=True, exist_ok=True)
         log_path = logs / f"smoke-{args.experiment}-{run_id}.log"
+        print(f"Smoke log: {log_path}", flush=True)
 
         env["HF_HOME"] = env.get("HF_HOME") or str(base / "model_cache")
         env["HF_HUB_CACHE"] = env.get("HF_HUB_CACHE") or str(Path(env["HF_HOME"]) / "hub")

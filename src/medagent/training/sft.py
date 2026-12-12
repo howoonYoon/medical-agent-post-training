@@ -137,7 +137,9 @@ def train(args, experiment, config):
             atomic_json(manifest_path, manifest)
             atomic_json(run / "effective_config.json", config)
             _print({"event": "preflight", "experiment": experiment, "run": str(run), "cohort": report, "precision": precision,
-                    "resumed_from_step": from_step})
+                    "resumed_from_step": from_step, "gpu_name": manifest["gpu_name"],
+                    "gpu_compute_capability": torch.cuda.get_device_capability(), "torch_cuda": torch.version.cuda,
+                    "bitsandbytes_version": dependencies["bitsandbytes"]})
             if checkpoint and from_step == read_json(checkpoint / "trainer_state.json")["max_steps"]:
                 if not checkpoint_progress.get("lora_weights_updated") or "eval_loss" not in checkpoint_progress:
                     raise ValueError("final checkpoint does not contain verified training and validation metrics")
