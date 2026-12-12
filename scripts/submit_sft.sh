@@ -21,6 +21,17 @@ if [[ ${1:-} == --beaker-smoke ]]; then
   exec "$python_bin" src/medagent/training/smoke.py "${2:?Select e3 or e4}" --beaker-job
 fi
 
+if [[ ${1:-} == e3 || ${1:-} == e4 ]]; then
+  export MEDAGENT_REPO="${MEDAGENT_REPO:-${SGE_O_WORKDIR:-$PWD}}"
+  export MEDAGENT_DATA_ROOT="${MEDAGENT_DATA_ROOT:-/SAN/ioo/HORIZON/howoon/data}"
+  base="$MEDAGENT_DATA_ROOT/medical-agent-post-training"
+  export MEDAGENT_SFT_PYTHON="${MEDAGENT_SFT_PYTHON:-$base/sft-cu124-sm61-venv/bin/python}"
+  export SFT_DATA_DIR="${SFT_DATA_DIR:-$base/processed/sft-AsKYDav1/full}"
+  export QWEN_MODEL_DIR="${QWEN_MODEL_DIR:-$base/model_cache/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}"
+  SFT_EXPERIMENT=$1
+  SFT_RUN_ID="${SFT_RUN_ID:-${JOB_ID:?Submit with qsub or set SFT_RUN_ID}}"
+fi
+
 : "${MEDAGENT_DATA_ROOT:?Set the SAN data root}"
 : "${MEDAGENT_SFT_PYTHON:?Set the absolute Python from the SFT environment}"
 : "${SFT_DATA_DIR:?Set the verified Step 5 output directory}"
@@ -46,9 +57,12 @@ case "$action" in
   smoke|train|reload) ;;
   *) printf 'SFT_ACTION must be smoke, train or reload\n' >&2; exit 2 ;;
 esac
-logs="$base/runs/logs"
+logs="$PWD/logs"
 mkdir -p "$logs"
-exec >> "$logs/$action-$SFT_EXPERIMENT-$SFT_RUN_ID.log" 2>&1
+log_path="$logs/$action-$SFT_EXPERIMENT-$SFT_RUN_ID.log"
+exec 3>&1 >> "$log_path" 2>&1
+printf 'SFT log: %s\n' "$log_path" >&3
+exec 3>&-
 args=(--data-dir "$SFT_DATA_DIR" --model-dir "$QWEN_MODEL_DIR" --runs-dir "$base/runs" --run-id "$SFT_RUN_ID")
 if [[ -n ${QWEN_MODEL_REPORT:-} ]]; then args+=(--model-report "$QWEN_MODEL_REPORT"); fi
 case "$action" in
