@@ -4,7 +4,7 @@
 #$ -j y
 #$ -l gpu=true
 #$ -l tmem=16G
-#$ -l h_rt=03:30:00
+#$ -l h_rt=04:30:00
 # Select a GPU type and override resource defaults through qsub when needed.
 set -euo pipefail
 
