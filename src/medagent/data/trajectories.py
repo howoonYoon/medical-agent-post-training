@@ -16,7 +16,7 @@ SYSTEM = (
 )
 
 
-def _answer(task, selections, error=None):
+def answer_from_selections(task, selections, error=None):
     result = None
     evidence = []
     if error:
@@ -51,17 +51,17 @@ def _teacher(episode, task):
                     retries += 1
                     continue
                 if result["error_code"] == "AMBIGUOUS_PATIENT":
-                    return _answer(task, selected, "needs_clarification")
-                return _answer(task, selected, "incomplete" if rows else "unavailable")
+                    return answer_from_selections(task, selected, "needs_clarification")
+                return answer_from_selections(task, selected, "incomplete" if rows else "unavailable")
             retries = 0
             rows.extend(result["records"])
             if result["complete"] or (query.mode == "latest" and rows):
                 selected.append(rows[:1] if query.mode == "latest" else rows)
                 break
             if len(episode.trace) >= MAX_CALLS or not result["next_cursor"]:
-                return _answer(task, selected, "incomplete")
+                return answer_from_selections(task, selected, "incomplete")
             args = {**args, "cursor": result["next_cursor"]}
-    return _answer(task, selected)
+    return answer_from_selections(task, selected)
 
 
 def verify_trace(oracle, task, scenario, trace, answer):
@@ -119,7 +119,7 @@ def verify_trace(oracle, task, scenario, trace, answer):
             cursor = next_cursor
         if terminal:
             break
-    gold = _answer(task, selections, terminal)
+    gold = answer_from_selections(task, selections, terminal)
     if call_index != len(trace) or answer != gold:
         raise ValueError("final answer or trace disagrees with independent oracle")
     if scenario.subtype == "clean" and (gold["status"] == "not_found") != task.no_result:

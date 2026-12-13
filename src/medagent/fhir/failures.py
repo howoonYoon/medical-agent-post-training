@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import ceil
 
 from medagent.data.tasks import stable_id
-from medagent.fhir.tools import FhirTools, TOOL_TYPES, response
+from medagent.fhir.tools import FhirTools, TOOL_TYPES, paging_arguments, response
 
 
 MAX_CALLS = 5
@@ -61,12 +61,13 @@ class _RecordView:
 
 
 class Episode:
-    def __init__(self, index, task, scenario):
+    def __init__(self, index, task, scenario, *, matches_target=None):
         self.task = task
         self.scenario = scenario
         self.trace = []
         self._target_calls = 0
-        self._issued = set()
+        self._issued = {}
+        self._matches_target = matches_target
         scope = bytes.fromhex(stable_id("cursor", scenario.episode_id))
         self.tools = FhirTools(_RecordView(index, scenario.removed), as_of=task.as_of, patient_ids=(task.patient_id,), cursor_secret=scope)
 
@@ -76,12 +77,16 @@ class Episode:
         target = self.task.queries[self.scenario.target]
         query = {key: value for key, value in args.items() if key != "cursor"} if isinstance(args, dict) else None
         cursor = args.get("cursor") if isinstance(args, dict) else None
-        matched = name == target.name and query == target.arguments
+        cursor_scope = (name, paging_arguments(name, query)) if query is not None else None
+        valid_cursor = cursor is None or (isinstance(cursor, str) and self._issued.get(cursor) == cursor_scope
+                                          and cursor in self._issued)
+        matched = valid_cursor and (self._matches_target(target, name, query) if self._matches_target is not None
+                                    else name == target.name and query == target.arguments)
         if matched:
             self._target_calls += 1
         subtype = self.scenario.subtype if matched else "clean"
         injected = False
-        if cursor is not None and (not isinstance(cursor, str) or cursor not in self._issued):
+        if not valid_cursor:
             result = response(error="INVALID_CURSOR")
         elif subtype == "persistent" or (subtype in {"transient", "transient_twice"} and self._target_calls <= (2 if subtype == "transient_twice" else 1)):
             result = response(error="503" if self.scenario.seed % 2 else "TIMEOUT", retryable=True)
@@ -93,7 +98,7 @@ class Episode:
             result = self.tools.call(name, args, page_limit=self.scenario.page_size if matched else None)
             injected = subtype == "missing" or (subtype in {"pagination", "page_failure"} and not result["complete"])
         if result["next_cursor"]:
-            self._issued.add(result["next_cursor"])
+            self._issued[result["next_cursor"]] = cursor_scope
         self.trace.append({"name": name, "arguments": dict(args) if isinstance(args, dict) else args,
                            "response": result, "fault_exposed": injected})
         return result

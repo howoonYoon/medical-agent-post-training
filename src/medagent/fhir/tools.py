@@ -111,6 +111,10 @@ def valid_arguments(name, arguments):
     return bool(arguments) or name != "search_patients"
 
 
+def paging_arguments(name, arguments):
+    return {"count": 20, **({"sort": "-date"} if name == "search_observations" else {}), **arguments}
+
+
 class FhirTools:
     def __init__(self, index, *, as_of=None, patient_ids=None, cursor_secret=None):
         self.index = index
@@ -132,7 +136,7 @@ class FhirTools:
         if name == "search_patients":
             return self._patients(arguments)
 
-        args = {"count": 20, **({"sort": "-date"} if name == "search_observations" else {}), **arguments}
+        args = paging_arguments(name, arguments)
         cursor = args.pop("cursor", None)
         offset = 0
         try:
