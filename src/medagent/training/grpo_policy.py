@@ -87,7 +87,7 @@ class GroupTrainer:
                 return Generation("", 0, "context_limit")
             with torch.autocast(self.device_type, dtype=self.compute_dtype, enabled=self.device_type == "cuda"):
                 output = self.model.generate(**inputs.to(self.model.device), generation_config=self.generation,
-                                             max_new_tokens=min(available, max_new_tokens))
+                                             use_model_defaults=False, max_new_tokens=min(available, max_new_tokens))
             tokens = output[0, length:]
             turns.append(TurnTokens(output.detach().cpu(), len(tokens)))
             ended = bool(len(tokens) and tokens[-1].item() == self.tokenizer.eos_token_id)

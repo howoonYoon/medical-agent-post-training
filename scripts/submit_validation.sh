@@ -4,7 +4,7 @@
 #$ -j y
 #$ -l gpu=true
 #$ -l tmem=16G
-#$ -l h_rt=04:30:00
+#$ -l h_rt=05:30:00
 set -euo pipefail
 
 mode=${1:?Use smoke or full}
@@ -23,7 +23,7 @@ data="${SFT_DATA_DIR:-$base/processed/sft-AsKYDav1/full}"
 model="${QWEN_MODEL_DIR:-$HF_HUB_CACHE/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}"
 e3_run="${EVAL_E3_RUN_ID:-8030032}"
 e4_run="${EVAL_E4_RUN_ID:-8030033}"
-eval_id="${EVAL_RUN_ID:-$e3_run-$e4_run}"
+eval_id="${EVAL_RUN_ID:-$e3_run-$e4_run-greedy}"
 if [[ ! $eval_id =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$ ]]; then
   printf 'Invalid EVAL_RUN_ID\n' >&2
   exit 2

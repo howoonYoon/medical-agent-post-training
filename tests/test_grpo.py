@@ -91,7 +91,8 @@ class GRPOTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"), "requires torch and transformers")
     def test_cpu_group_update_changes_policy_and_preserves_reference(self):
         import torch
-        from transformers import BatchEncoding
+        from transformers import BatchEncoding, GenerationConfig
+        from transformers.generation.utils import GenerationMixin
 
         from medagent.training.grpo_policy import GroupTrainer, group_advantages
 
@@ -113,13 +114,15 @@ class GRPOTests(unittest.TestCase):
             def decode(self, ids, **kwargs):
                 return texts[ids[0].item()]
 
-        class Policy(torch.nn.Module):
+        class Policy(torch.nn.Module, GenerationMixin):
             def __init__(self):
                 super().__init__()
                 self.policy = torch.nn.Parameter(torch.zeros(6))
                 self.reference = torch.nn.Parameter(torch.zeros(6), requires_grad=False)
                 self.device = torch.device("cpu")
                 self.actions = iter([3, 4, 5])
+                self.generation_config = GenerationConfig(do_sample=True, temperature=0.6, top_k=20, top_p=0.95)
+                self.generation_config.transformers_version = "4.57.6"
                 self.set_adapter("default")
 
             def set_adapter(self, name):
@@ -127,7 +130,9 @@ class GRPOTests(unittest.TestCase):
                 self.policy.requires_grad_(name == "default")
                 self.reference.requires_grad_(name == "reference")
 
-            def generate(self, input_ids, **kwargs):
+            def generate(self, input_ids, generation_config, **kwargs):
+                self.use_model_defaults = kwargs.get("use_model_defaults")
+                self.effective, _ = self._prepare_generation_config(generation_config, **kwargs)
                 return torch.cat([input_ids, torch.tensor([[next(self.actions), 2]])], dim=1)
 
             def forward(self, input_ids, logits_to_keep, **kwargs):
@@ -143,6 +148,10 @@ class GRPOTests(unittest.TestCase):
             self.assertGreater(report["groups"][0]["reward_std"], 0)
             self.assertEqual(report["generated_tokens"], 6)
             self.assertEqual(model.assert_window, 3)
+            self.assertIs(model.use_model_defaults, False)
+            self.assertTrue(model.effective.do_sample)
+            self.assertEqual(model.effective.top_p, 1.0)
+            self.assertEqual(model.effective.top_k, 0)
             self.assertGreater(model.policy[4].item(), 0)
             self.assertLess(model.policy[5].item(), 0)
             self.assertTrue(torch.equal(model.reference, torch.zeros_like(model.reference)))

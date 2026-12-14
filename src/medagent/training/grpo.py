@@ -169,7 +169,8 @@ def _run(args):
         "precision": precision, "gpu": torch.cuda.get_device_name(), "cuda": torch.version.cuda,
         "gpu_capability": list(torch.cuda.get_device_capability()),
         "rollout": {"context_tokens": CONTEXT_TOKENS, "turn_tokens": TURN_TOKENS, "total_tokens": TOTAL_TOKENS,
-                    "max_calls": MAX_CALLS, "max_retries": MAX_RETRIES, "top_k": 0, "top_p": 1.0},
+                    "max_calls": MAX_CALLS, "max_retries": MAX_RETRIES, "top_k": 0, "top_p": 1.0,
+                    "use_model_defaults": False},
         "prepared_sha256": {name: sha256_file(args.prepared_dir / name) for name in (INDEX_FILENAME, RECORDS_FILENAME)},
         "code_sha256": stable_id({path.relative_to(package).as_posix(): sha256_file(path)
                                  for path in sorted(package.rglob("*.py"))}),

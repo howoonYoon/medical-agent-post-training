@@ -59,7 +59,7 @@ def _generator(model, tokenizer):
             return Generation("", 0, "context_limit")
         with torch.inference_mode():
             output = model.generate(**inputs.to(model.device), generation_config=config,
-                                    max_new_tokens=min(available, max_new_tokens))
+                                    use_model_defaults=False, max_new_tokens=min(available, max_new_tokens))
         tokens = output[0, length:]
         ended = bool(len(tokens) and tokens[-1].item() == tokenizer.eos_token_id)
         text = tokenizer.decode(tokens[:-1] if ended else tokens, skip_special_tokens=False)
@@ -114,7 +114,7 @@ def _run(args):
         "model_revision": training["model_revision"], "model_path": str(model_path),
         "gpu_name": torch.cuda.get_device_name(0), "gpu_capability": list(torch.cuda.get_device_capability(0)),
         "cuda_runtime": torch.version.cuda, "precision": precision, "quant_type": config["quant_type"],
-        "double_quant": config["double_quant"], "decoding": "greedy", "thinking": False,
+        "double_quant": config["double_quant"], "decoding": "greedy", "use_model_defaults": False, "thinking": False,
         "context_tokens": CONTEXT_TOKENS, "max_turn_tokens": TURN_TOKENS, "max_generated_tokens": TOTAL_TOKENS,
         "max_tool_calls": MAX_CALLS, "max_retries": MAX_RETRIES,
         "dependencies": {name: version(name) for name in ("torch", "transformers", "tokenizers", "peft", "bitsandbytes",

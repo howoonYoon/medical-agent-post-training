@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -12,7 +13,7 @@ from medagent.data.trajectories import generate_trajectory
 from medagent.evaluation.cases import load_cases, smoke_cases
 from medagent.evaluation.report import summary
 from medagent.evaluation.rollout import Generation, matches_query, run_episode
-from medagent.evaluation.validation import _existing_episodes
+from medagent.evaluation.validation import _existing_episodes, _generator
 from medagent.fhir.failures import Episode
 from medagent.fhir.oracle import Oracle
 from test_step4 import make_source
@@ -135,6 +136,42 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), b'{"episode_id":"a"}\n')
         with self.assertRaisesRegex(ValueError, "cohort prefix"):
             _existing_episodes(path, ["b", "a"])
+
+    @unittest.skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"),
+                         "requires torch and transformers")
+    def test_greedy_validation_resists_qwen_sampling_defaults(self):
+        import torch
+        from transformers import BatchEncoding, GenerationConfig
+        from transformers.generation.utils import GenerationMixin
+
+        class Model(GenerationMixin):
+            device = torch.device("cpu")
+            generation_config = GenerationConfig(do_sample=True, temperature=0.6, top_k=20, top_p=0.95)
+            generation_config.transformers_version = "4.57.6"
+
+            def generate(self, input_ids, generation_config, **kwargs):
+                self.use_model_defaults = kwargs.get("use_model_defaults")
+                self.effective, _ = self._prepare_generation_config(generation_config, **kwargs)
+                return torch.cat([input_ids, torch.tensor([[3, 2]])], dim=1)
+
+        class Tokenizer:
+            eos_token_id = 2
+            pad_token_id = 0
+
+            def apply_chat_template(self, messages, **kwargs):
+                return "prompt"
+
+            def __call__(self, prompt, **kwargs):
+                return BatchEncoding({"input_ids": torch.tensor([[1, 1]])})
+
+            def decode(self, ids, **kwargs):
+                return "answer"
+
+        model = Model()
+        output = _generator(model, Tokenizer())([], [], 10)
+        self.assertEqual(output, Generation("answer", 2, "eos"))
+        self.assertIs(model.use_model_defaults, False)
+        self.assertFalse(model.effective.do_sample)
 
 
 if __name__ == "__main__":
