@@ -4,7 +4,7 @@
 #$ -j y
 #$ -l gpu=true
 #$ -l tmem=16G
-#$ -l h_rt=03:30:00
+#$ -l h_rt=05:30:00
 set -euo pipefail
 
 phase=${1:?Use pilot or train}
