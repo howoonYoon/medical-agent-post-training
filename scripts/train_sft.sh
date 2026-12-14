@@ -17,8 +17,8 @@ if [[ -f $toolchain_record ]]; then
   export LD_LIBRARY_PATH="$toolchain/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
 if [[ $# -eq 0 || $1 == -* ]]; then set -- train "$@"; fi
-if [[ $1 == evaluate ]]; then
-  shift
-  exec "$python_bin" -m medagent.evaluation.validation "$@"
-fi
+case "$1" in
+  evaluate) shift; exec "$python_bin" -m medagent.evaluation.validation "$@" ;;
+  grpo) shift; exec "$python_bin" -m medagent.training.grpo "$@" ;;
+esac
 exec "$python_bin" -m medagent.training.sft "$@"
