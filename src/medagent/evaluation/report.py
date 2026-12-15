@@ -68,15 +68,26 @@ def _robustness(clean, perturbed):
 
 
 def _comparison(baseline, candidate):
-    before = {row["episode_id"]: row["strict_success"] for row in baseline}
-    after = {row["episode_id"]: row["strict_success"] for row in candidate}
+    before = {row["episode_id"]: row for row in baseline}
+    after = {row["episode_id"]: row for row in candidate}
     if before.keys() != after.keys():
         raise ValueError("methods must use exactly the same eligible episode IDs")
-    n = len(before)
-    gains = sum(after[key] and not before[key] for key in before)
-    regressions = sum(before[key] and not after[key] for key in before)
-    return {"episodes_paired": n, "gains": gains, "regressions": regressions,
-            "strict_success_delta_pp": 100 * (gains - regressions) / n if n else None}
+
+    def change(key, cohort, higher_is_better):
+        if any(before[i][cohort] != after[i][cohort] for i in before):
+            raise ValueError(f"paired methods disagree on the {cohort} labels")
+        ids = [i for i in before if before[i][cohort] is True]
+        increases = sum(after[i][key] and not before[i][key] for i in ids)
+        decreases = sum(before[i][key] and not after[i][key] for i in ids)
+        return {"episodes_paired": len(ids), "gains": increases if higher_is_better else decreases,
+                "regressions": decreases if higher_is_better else increases,
+                "delta_pp": 100 * (increases - decreases) / len(ids) if ids else None}
+
+    strict = change("strict_success", "eligible", True)
+    strict["strict_success_delta_pp"] = strict.pop("delta_pp")
+    return {**strict, "error_recovery": change("strict_success", "recoverable", True),
+            "over_abstention": change("over_abstention", "answerable", False),
+            "unsupported_answer": change("unsupported_answer", "eligible", False)}
 
 
 def summary(results):

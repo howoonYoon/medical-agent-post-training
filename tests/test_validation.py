@@ -1,8 +1,11 @@
 import importlib.util
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -11,9 +14,13 @@ from medagent.data.build_sft import build_sft
 from medagent.data.prepare import prepare
 from medagent.data.trajectories import generate_trajectory
 from medagent.evaluation.cases import load_cases, smoke_cases
+from medagent.evaluation.recovery_audit import recovery_audit
 from medagent.evaluation.report import summary
 from medagent.evaluation.rollout import Generation, matches_query, run_episode
-from medagent.evaluation.validation import _existing_episodes, _generator
+from medagent.evaluation.validation import _baseline_rows, _check_baseline_settings, _existing_episodes, _generator, _grpo_adapters, _run
+from medagent.fhir.index import INDEX_FILENAME, RECORDS_FILENAME
+from medagent.data.tasks import stable_id
+from medagent.training.dataset import sha256_file
 from medagent.fhir.failures import Episode
 from medagent.fhir.oracle import Oracle
 from test_step4 import make_source
@@ -136,6 +143,93 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), b'{"episode_id":"a"}\n')
         with self.assertRaisesRegex(ValueError, "cohort prefix"):
             _existing_episodes(path, ["b", "a"])
+
+    def test_recovery_audit_replays_and_distinguishes_retrieval_from_abstention(self):
+        case = next(case for case in self.cases if case.scenario.subtype == "transient"
+                    and len(case.task.queries) == 1 and not case.task.no_result)
+        query, = case.task.queries
+        outputs = iter([generated_call(query.name, query.arguments),
+                        Generation('{"status":"unavailable","result":null,"evidence_ids":[]}', 20, "eos")])
+        early = run_episode(self.index, case, lambda *_: next(outputs))
+        recovered = self.replay(case)
+        audit = recovery_audit(self.index, [case], {"e3": [early], "e4": [recovered]})
+        self.assertEqual(audit["teacher_controls_passed"], {"transient": 1})
+        e3 = audit["methods"]["e3"]["by_subtype"]["transient"]
+        self.assertEqual((e3["outcome/abstained_before_retry"], e3["fault_exposed"], e3["attempted_recovery"]), (1, 1, 0))
+        self.assertEqual(audit["methods"]["e4"]["by_subtype"]["transient"]["retrieved_after_fault"], 1)
+        comparison = summary({"e3": [early], "e4": [recovered]})["paired_method_comparisons"]["e4_vs_e3"]["perturbed"]
+        self.assertEqual(comparison["error_recovery"]["delta_pp"], 100)
+        self.assertEqual(comparison["over_abstention"]["delta_pp"], -100)
+        early["trace"][0]["response"]["retryable"] = False
+        with self.assertRaisesRegex(ValueError, "fresh tool execution"):
+            recovery_audit(self.index, [case], {"e3": [early]})
+
+    def test_paired_baseline_is_read_only_and_matches_cohort_and_gpu(self):
+        directory = self.root / "baseline"
+        directory.mkdir()
+        case = self.cases[0]
+        ids = [case.scenario.episode_id]
+        manifest = {"mode": "full", "dataset_manifest_sha256": "dataset", "cohort_sha256": stable_id(ids),
+                    "episodes_per_method": 1, "decoding": "greedy", "use_model_defaults": False,
+                    "adapter_runs": {}, "code_sha256": "baseline-code", "gpu_name": "RTX 2080 Ti"}
+        (directory / "evaluation_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        row = self.replay(case)
+        for method in ("e1", "e3", "e4"):
+            (directory / f"{method}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        saved, results, hashes = _baseline_rows(directory, ids, "dataset")
+        self.assertEqual(list(results), ["e1", "e3", "e4"])
+        self.assertIn("e4.jsonl", hashes)
+        _check_baseline_settings(saved, {**manifest, "code_sha256": "extended-code"})
+        with self.assertRaisesRegex(ValueError, "gpu_name"):
+            _check_baseline_settings(saved, {**manifest, "gpu_name": "GTX 1080 Ti"})
+        file = directory / "e4.jsonl"
+        file.write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            _baseline_rows(directory, ids, "dataset")
+        self.assertEqual(file.read_text(), "")
+
+    def test_grpo_adapters_require_matched_completed_training_and_split(self):
+        directory = self.root / "grpo"
+        directory.mkdir()
+        source = {"run_id": "8030033", "training_manifest_sha256": "e4-run", "adapter_sha256": {"file": "hash"}}
+        manifest = {"e4_run_id": "8030033", "e4_run_sha256": "e4-run", "e4_adapter_sha256": {"file": "hash"},
+                    "model_revision": "qwen", "dataset_manifest_sha256": "dataset", "settings": {"steps": 25},
+                    "episode_ids": ["train-episode"], "episode_count": 1, "rollout": {"use_model_defaults": False}}
+        (directory / "comparison_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        for method in ("e5", "e6"):
+            run = directory / method
+            adapter = run / "adapter"
+            adapter.mkdir(parents=True)
+            for name in ("adapter_config.json", "adapter_model.safetensors"):
+                (adapter / name).write_text("test", encoding="utf-8")
+            finished = {"status": "completed", "experiment": method, "lora_weights_updated": True,
+                        "groups_with_reward_variance": 1, "optimizer_steps": 25, "adapter": str(adapter)}
+            (run / "run_manifest.json").write_text(json.dumps(finished), encoding="utf-8")
+        adapters, provenance = _grpo_adapters(directory, source, "qwen", "dataset", ["validation-episode"])
+        self.assertEqual(set(adapters), {"e5", "e6"})
+        self.assertEqual(provenance["e5"]["comparison_manifest_sha256"], provenance["e6"]["comparison_manifest_sha256"])
+        with self.assertRaisesRegex(ValueError, "intersects validation"):
+            _grpo_adapters(directory, source, "qwen", "dataset", ["train-episode"])
+
+    def test_cpu_audit_writes_report_without_loading_model(self):
+        baseline, output = self.root / "audit-input", self.root / "audit-output"
+        baseline.mkdir()
+        rows = [self.replay(case) for case in self.cases]
+        manifest = {"mode": "full", "dataset_manifest_sha256": sha256_file(self.data / "dataset_manifest.json"),
+                    "cohort_sha256": stable_id([row["episode_id"] for row in rows]), "episodes_per_method": len(rows),
+                    "decoding": "greedy", "use_model_defaults": False,
+                    "prepared_sha256": {name: sha256_file(self.prepared / name) for name in (INDEX_FILENAME, RECORDS_FILENAME)}}
+        (baseline / "evaluation_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        for method in ("e1", "e3", "e4"):
+            (baseline / f"{method}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        args = SimpleNamespace(prepared_dir=self.prepared, data_dir=self.data, baseline_dir=baseline, output_dir=output,
+                               expected_count=len(rows), mode="full", audit_only=True)
+        with redirect_stdout(StringIO()):
+            self.assertEqual(_run(args), 0)
+        report = json.loads((output / "recovery_baseline.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(report["methods"]), {"e3", "e4"})
+        for subtype, count in report["teacher_controls_passed"].items():
+            self.assertEqual(report["methods"]["e4"]["by_subtype"][subtype]["strict_success"], count)
 
     @unittest.skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"),
                          "requires torch and transformers")

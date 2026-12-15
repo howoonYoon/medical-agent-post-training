@@ -1,0 +1,10 @@
+{
+  "adapter": "/SAN/ioo/HORIZON/howoon/data/medical-agent-post-training/runs/grpo/8030033/train/e6/adapter",
+  "experiment": "e6",
+  "groups_with_reward_variance": 37,
+  "lora_weights_updated": true,
+  "optimizer_steps": 25,
+  "peak_gpu_allocated_bytes": 4367531008,
+  "peak_gpu_reserved_bytes": 4716494848,
+  "status": "completed"
+}

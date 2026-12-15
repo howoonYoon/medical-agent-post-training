@@ -51,13 +51,19 @@ def run_path(root, experiment, run_id, *, smoke):
 
 @contextmanager
 def lock_run(path):
-    """Release an exclusive run lock automatically when the Linux job exits."""
-    import fcntl
-
-    with (path / ".run.lock").open("a") as stream:
+    """Hold an exclusive run lock until its file descriptor is closed."""
+    with (path / ".run.lock").open("a+b") as stream:
         try:
-            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
+            if os.name == "nt":
+                import msvcrt
+
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
             raise ValueError("another job is using this run directory") from error
         yield
 

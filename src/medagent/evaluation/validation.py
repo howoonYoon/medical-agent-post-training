@@ -1,4 +1,4 @@
-"""Run E1, E3 and E4 on the same frozen validation episodes."""
+"""Run frozen validation, with optional E5/E6 evaluation and failure replay."""
 
 import argparse
 import gc
@@ -10,6 +10,7 @@ from time import monotonic
 
 from medagent.data.tasks import stable_id
 from medagent.evaluation.cases import load_cases, smoke_cases
+from medagent.evaluation.recovery_audit import recovery_audit
 from medagent.evaluation.report import summary
 from medagent.evaluation.rollout import CONTEXT_TOKENS, TOTAL_TOKENS, TURN_TOKENS, Generation, run_episode
 from medagent.fhir.failures import MAX_CALLS, MAX_RETRIES
@@ -41,6 +42,68 @@ def _adapters(args, training, model_path, dataset_sha):
                                   "adapter_sha256": {name: sha256_file(adapter / name)
                                                      for name in ("adapter_config.json", "adapter_model.safetensors")}}
     return adapters, provenance
+
+
+def _grpo_adapters(path, e4, model_revision, dataset_sha, ids):
+    comparison_path = path / "comparison_manifest.json"
+    comparison = read_json(comparison_path)
+    expected = {"e4_run_id": e4["run_id"], "e4_run_sha256": e4["training_manifest_sha256"],
+                "e4_adapter_sha256": e4["adapter_sha256"], "model_revision": model_revision,
+                "dataset_manifest_sha256": dataset_sha}
+    if (any(comparison.get(key) != value for key, value in expected.items())
+            or comparison["rollout"]["use_model_defaults"] is not False):
+        raise ValueError("GRPO training provenance differs from the frozen E4 and decoding contract")
+    trained = comparison["episode_ids"]
+    if len(set(trained)) != len(trained) or len(trained) != comparison["episode_count"] or not set(ids).isdisjoint(trained):
+        raise ValueError("GRPO train cohort is inconsistent or intersects validation")
+    adapters, provenance = {}, {}
+    for method in ("e5", "e6"):
+        manifest_path = path / method / "run_manifest.json"
+        manifest = read_json(manifest_path)
+        adapter = (path / method / "adapter").resolve()
+        if (manifest["status"] != "completed" or manifest["experiment"] != method
+                or manifest["lora_weights_updated"] is not True or manifest["groups_with_reward_variance"] <= 0
+                or manifest["optimizer_steps"] != comparison["settings"]["steps"]
+                or Path(manifest["adapter"]).resolve() != adapter):
+            raise ValueError(f"{method} has no matching completed GRPO adapter")
+        adapters[method] = adapter
+        provenance[method] = {
+            "training_manifest_sha256": sha256_file(manifest_path),
+            "comparison_manifest_sha256": sha256_file(comparison_path),
+            "adapter_sha256": {name: sha256_file(adapter / name)
+                               for name in ("adapter_config.json", "adapter_model.safetensors")},
+        }
+    return adapters, provenance
+
+
+def _baseline_rows(path, ids, dataset_sha):
+    manifest_path = path / "evaluation_manifest.json"
+    manifest = read_json(manifest_path)
+    expected = {"mode": "full", "dataset_manifest_sha256": dataset_sha, "cohort_sha256": stable_id(ids),
+                "episodes_per_method": len(ids), "decoding": "greedy", "use_model_defaults": False}
+    if any(manifest.get(key) != value for key, value in expected.items()):
+        raise ValueError("saved baseline does not match the frozen greedy validation cohort")
+    results = {}
+    hashes = {"evaluation_manifest.json": sha256_file(manifest_path)}
+    for method in ("e1", "e3", "e4"):
+        file = path / f"{method}.jsonl"
+        with file.open(encoding="utf-8") as stream:
+            rows = [json.loads(line) for line in stream]
+        if [row["episode_id"] for row in rows] != ids:
+            raise ValueError(f"{file.name} is incomplete or differs from the frozen validation order")
+        results[method] = rows
+        hashes[file.name] = sha256_file(file)
+    return manifest, results, hashes
+
+
+def _check_baseline_settings(baseline, provenance):
+    differences = sorted(key for key, value in baseline.items()
+                         if key not in {"code_sha256", "adapter_runs"} and provenance.get(key) != value)
+    for method, record in baseline["adapter_runs"].items():
+        if provenance["adapter_runs"].get(method) != record:
+            differences.append(f"adapter_runs.{method}")
+    if differences:
+        raise ValueError("baseline evaluation settings differ in: " + ", ".join(differences))
 
 
 def _generator(model, tokenizer):
@@ -89,10 +152,24 @@ def _run(args):
     index, all_cases, dataset_sha = load_cases(args.prepared_dir, args.data_dir, expected_count=args.expected_count)
     cases = smoke_cases(all_cases) if args.mode == "smoke" else all_cases
     ids = [case.scenario.episode_id for case in cases]
+    output = args.output_dir.resolve()
+    baseline, results, baseline_hashes = _baseline_rows(args.baseline_dir, ids, dataset_sha) if args.baseline_dir else (None, {}, {})
+    prepared_hashes = {name: sha256_file(args.prepared_dir / name) for name in (INDEX_FILENAME, RECORDS_FILENAME)}
+    if baseline and baseline["prepared_sha256"] != prepared_hashes:
+        raise ValueError("prepared FHIR inputs differ from the baseline")
+    if args.audit_only:
+        output.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with lock_run(output):
+            target = output / "recovery_baseline.json"
+            atomic_json(target, {"baseline_sha256": baseline_hashes, **recovery_audit(index, cases, results)})
+        print(json.dumps({"status": "audit_completed", "output": str(target)}, sort_keys=True), flush=True)
+        return 0
     _, training = load_config(args.config, "e3")
     model_path = model_directory(args.model_dir, training, args.model_report)
     adapters, provenance = _adapters(args, training, model_path, dataset_sha)
-    output = args.output_dir.resolve()
+    if args.grpo_dir:
+        adapters, grpo = _grpo_adapters(args.grpo_dir, provenance["e4"], training["model_revision"], dataset_sha, ids)
+        provenance.update(grpo)
     if args.preflight:
         print(json.dumps({"status": "preflight_ok", "mode": args.mode, "episodes_per_method": len(cases),
                           "subtypes": sorted({case.scenario.subtype for case in cases}), "methods": list(adapters),
@@ -108,7 +185,7 @@ def _run(args):
     provenance = {
         "mode": args.mode, "dataset_manifest_sha256": dataset_sha, "cohort_sha256": stable_id(ids),
         "episodes_per_method": len(cases), "adapter_runs": provenance,
-        "prepared_sha256": {name: sha256_file(args.prepared_dir / name) for name in (INDEX_FILENAME, RECORDS_FILENAME)},
+        "prepared_sha256": prepared_hashes,
         "code_sha256": stable_id({path.relative_to(package).as_posix(): sha256_file(path)
                                  for path in sorted(package.rglob("*.py"))}),
         "model_revision": training["model_revision"], "model_path": str(model_path),
@@ -120,6 +197,9 @@ def _run(args):
         "dependencies": {name: version(name) for name in ("torch", "transformers", "tokenizers", "peft", "bitsandbytes",
                                                            "accelerate", "safetensors")},
     }
+    if baseline:
+        _check_baseline_settings(baseline, provenance)
+        provenance["baseline_sha256"] = baseline_hashes
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
     with lock_run(output):
         manifest_file = output / "evaluation_manifest.json"
@@ -130,8 +210,13 @@ def _run(args):
             raise ValueError("output directory has results without an evaluation manifest")
         else:
             atomic_json(manifest_file, provenance)
+        if baseline:
+            audit_path = output / "recovery_baseline.json"
+            if not audit_path.exists():
+                atomic_json(audit_path, {"baseline_sha256": baseline_hashes, **recovery_audit(index, cases, results)})
+            elif read_json(audit_path)["baseline_sha256"] != baseline_hashes:
+                raise ValueError("saved recovery audit differs from the baseline inputs")
         tokenizer = load_tokenizer(model_path)
-        results = {}
         for method, adapter in adapters.items():
             episode_file = output / f"{method}.jsonl"
             rows = _existing_episodes(episode_file, ids)
@@ -163,6 +248,9 @@ def _run(args):
             gc.collect()
             torch.cuda.empty_cache()
         report = {"status": "completed", "episodes_per_method": len(cases), "mode": args.mode, **summary(results)}
+        if baseline:
+            atomic_json(output / "recovery_audit.json", {"baseline_sha256": baseline_hashes,
+                                                         **recovery_audit(index, cases, results)})
         atomic_json(output / "summary.json", report)
     print(json.dumps({"status": "completed", "mode": args.mode, "episodes_per_method": len(cases),
                       "summary": str(output / "summary.json")}, sort_keys=True), flush=True)
@@ -182,9 +270,17 @@ def main():
     parser.add_argument("--precision", choices=("fp16", "bf16"), default="fp16")
     parser.add_argument("--time-budget-seconds", type=int, default=15000)
     parser.add_argument("--preflight", action="store_true", help="Verify inputs and adapter provenance without loading CUDA")
+    parser.add_argument("--baseline-dir", type=Path, help="Completed E1/E3/E4 greedy run to pair with E5/E6")
+    parser.add_argument("--grpo-dir", type=Path, help="Completed matched E5/E6 training run")
+    parser.add_argument("--audit-only", action="store_true", help="Replay baseline recovery traces on CPU")
     args = parser.parse_args()
     if args.expected_count < 1 or args.time_budget_seconds < 1:
         parser.error("expected count and time budget must be positive")
+    if args.grpo_dir or args.audit_only or args.baseline_dir:
+        if args.mode != "full" or not args.baseline_dir or bool(args.grpo_dir) == args.audit_only:
+            parser.error("use full mode and --baseline-dir with either --grpo-dir or --audit-only")
+        if args.output_dir.resolve() == args.baseline_dir.resolve():
+            parser.error("use a separate output directory for the paired evaluation or audit")
     try:
         return _run(args)
     except (OSError, ValueError) as error:

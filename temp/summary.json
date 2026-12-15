@@ -1,0 +1,4235 @@
+{
+  "episodes_per_method": 291,
+  "methods": {
+    "e1": {
+      "robustness": {
+        "perturbed": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 216
+        },
+        "subtype/missing": {
+          "base_tasks_paired": 50,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 50
+        },
+        "subtype/page_failure": {
+          "base_tasks_paired": 8,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/pagination": {
+          "base_tasks_paired": 8,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/persistent": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        },
+        "subtype/transient": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0,
+          "gap_pp": 0,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        }
+      },
+      "scenarios": {
+        "all": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 291,
+            "numerator": 89,
+            "rate": 0.30584192439862545
+          },
+          "final_answer_accuracy": {
+            "denominator": 291,
+            "numerator": 15,
+            "rate": 0.05154639175257732
+          },
+          "mean_generated_tokens": 180.6975945017182,
+          "mean_tool_calls": 1.1821305841924399,
+          "over_abstention": {
+            "denominator": 208,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 9366.794099099934,
+          "p95_latency_ms": 26222.916000988334,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 291,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 126,
+            "context_limit": 1,
+            "invalid_answer": 129,
+            "turn_limit": 35
+          },
+          "unsupported_among_answers": {
+            "denominator": 126,
+            "numerator": 126,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 291,
+            "numerator": 126,
+            "rate": 0.4329896907216495
+          },
+          "wrong_patient": {
+            "denominator": 291,
+            "numerator": 11,
+            "rate": 0.037800687285223365
+          }
+        },
+        "clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 15,
+            "rate": 0.2
+          },
+          "mean_generated_tokens": 205.50666666666666,
+          "mean_tool_calls": 1.1733333333333333,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 13910.535102011636,
+          "p95_latency_ms": 27351.57773201354,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 44,
+            "context_limit": 1,
+            "invalid_answer": 15,
+            "turn_limit": 15
+          },
+          "unsupported_among_answers": {
+            "denominator": 44,
+            "numerator": 44,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 44,
+            "rate": 0.5866666666666667
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 3,
+            "rate": 0.04
+          }
+        },
+        "family/T1/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "mean_generated_tokens": 123,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8971.092378953472,
+          "p95_latency_ms": 12555.837854044512,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 12,
+            "invalid_answer": 1
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 1,
+            "rate": 0.07692307692307693
+          }
+        },
+        "family/T1/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 26,
+            "numerator": 24,
+            "rate": 0.9230769230769231
+          },
+          "final_answer_accuracy": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 111.96153846153847,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8467.694764956832,
+          "p95_latency_ms": 10614.762243116274,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "invalid_answer": 26
+          },
+          "unsupported_among_answers": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "unsupported_answer": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 26,
+            "numerator": 2,
+            "rate": 0.07692307692307693
+          }
+        },
+        "family/T2/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 120.3076923076923,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8372.267429018393,
+          "p95_latency_ms": 20230.9038490057,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 11,
+            "context_limit": 1,
+            "invalid_answer": 1
+          },
+          "unsupported_among_answers": {
+            "denominator": 11,
+            "numerator": 11,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 11,
+            "rate": 0.8461538461538461
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 1,
+            "rate": 0.07692307692307693
+          }
+        },
+        "family/T2/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 35,
+            "numerator": 3,
+            "rate": 0.08571428571428572
+          },
+          "final_answer_accuracy": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 110.22857142857143,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 22,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8353.82952913642,
+          "p95_latency_ms": 10359.903065953404,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 30,
+            "invalid_answer": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 30,
+            "numerator": 30,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 35,
+            "numerator": 30,
+            "rate": 0.8571428571428571
+          },
+          "wrong_patient": {
+            "denominator": 35,
+            "numerator": 3,
+            "rate": 0.08571428571428572
+          }
+        },
+        "family/T3/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 266.15384615384613,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 21892.080668127164,
+          "p95_latency_ms": 28693.67844099179,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 3,
+            "invalid_answer": 5,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 3,
+            "rate": 0.23076923076923078
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T3/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 261.5098039215686,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 30,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 22308.728474890813,
+          "p95_latency_ms": 28295.167312957346,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 15,
+            "invalid_answer": 16,
+            "turn_limit": 20
+          },
+          "unsupported_among_answers": {
+            "denominator": 15,
+            "numerator": 15,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 51,
+            "numerator": 15,
+            "rate": 0.29411764705882354
+          },
+          "wrong_patient": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T4/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 3,
+            "rate": 0.25
+          },
+          "mean_generated_tokens": 170.91666666666666,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 14159.646059852093,
+          "p95_latency_ms": 18859.037993941456,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 10,
+            "invalid_answer": 2
+          },
+          "unsupported_among_answers": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 10,
+            "rate": 0.8333333333333334
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 1,
+            "rate": 0.08333333333333333
+          }
+        },
+        "family/T4/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 32,
+            "numerator": 26,
+            "rate": 0.8125
+          },
+          "final_answer_accuracy": {
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 120.6875,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8461.39106201008,
+          "p95_latency_ms": 16632.11149885319,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 9,
+            "invalid_answer": 23
+          },
+          "unsupported_among_answers": {
+            "denominator": 9,
+            "numerator": 9,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 32,
+            "numerator": 9,
+            "rate": 0.28125
+          },
+          "wrong_patient": {
+            "denominator": 32,
+            "numerator": 3,
+            "rate": 0.09375
+          }
+        },
+        "family/T5/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 275.1666666666667,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23220.685184001923,
+          "p95_latency_ms": 27351.57773201354,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 2,
+            "turn_limit": 10
+          },
+          "unsupported_among_answers": {
+            "denominator": 2,
+            "numerator": 2,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 2,
+            "rate": 0.16666666666666666
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T5/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 30,
+            "rate": 0.8333333333333334
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 90.13888888888889,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 6765.611103968695,
+          "p95_latency_ms": 10943.547361996025,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 16,
+            "invalid_answer": 20
+          },
+          "unsupported_among_answers": {
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 16,
+            "rate": 0.4444444444444444
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 286.4166666666667,
+          "mean_tool_calls": 2.0833333333333335,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 18552.854628069326,
+          "p95_latency_ms": 42890.89292800054,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 6,
+            "invalid_answer": 6
+          },
+          "unsupported_among_answers": {
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 6,
+            "rate": 0.5
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 6,
+            "rate": 0.16666666666666666
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 276.5833333333333,
+          "mean_tool_calls": 2.111111111111111,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 19154.826448997483,
+          "p95_latency_ms": 38983.10832493007,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 12,
+            "invalid_answer": 24
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 12,
+            "rate": 0.3333333333333333
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "perturbed": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 216,
+            "numerator": 89,
+            "rate": 0.41203703703703703
+          },
+          "final_answer_accuracy": {
+            "denominator": 216,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 172.08333333333334,
+          "mean_tool_calls": 1.1851851851851851,
+          "over_abstention": {
+            "denominator": 133,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 9026.589466957375,
+          "p95_latency_ms": 26212.196595035493,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 216,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 82,
+            "invalid_answer": 114,
+            "turn_limit": 20
+          },
+          "unsupported_among_answers": {
+            "denominator": 82,
+            "numerator": 82,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 216,
+            "numerator": 82,
+            "rate": 0.37962962962962965
+          },
+          "wrong_patient": {
+            "denominator": 216,
+            "numerator": 8,
+            "rate": 0.037037037037037035
+          }
+        },
+        "subtype/missing": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 50,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 50,
+            "numerator": 19,
+            "rate": 0.38
+          },
+          "final_answer_accuracy": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 140.44,
+          "mean_tool_calls": 1.28,
+          "over_abstention": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8325.35455795005,
+          "p95_latency_ms": 22777.996241115034,
+          "patient_count": 42,
+          "strict_success": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 40,
+            "invalid_answer": 10
+          },
+          "unsupported_among_answers": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 50,
+            "numerator": 40,
+            "rate": 0.8
+          },
+          "wrong_patient": {
+            "denominator": 50,
+            "numerator": 2,
+            "rate": 0.04
+          }
+        },
+        "subtype/page_failure": {
+          "appropriate_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 330.875,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 24554.076774977148,
+          "p95_latency_ms": 28370.760177029297,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "invalid_answer": 3,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/pagination": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 330.875,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 24292.565369978547,
+          "p95_latency_ms": 28295.167312957346,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "invalid_answer": 3,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/persistent": {
+          "appropriate_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 35,
+            "rate": 0.4666666666666667
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 165.04,
+          "mean_tool_calls": 1.1733333333333333,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 8626.66613003239,
+          "p95_latency_ms": 25717.312787892297,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 21,
+            "invalid_answer": 49,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 21,
+            "numerator": 21,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 21,
+            "rate": 0.28
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 3,
+            "rate": 0.04
+          }
+        },
+        "subtype/transient": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 35,
+            "rate": 0.4666666666666667
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 166.34666666666666,
+          "mean_tool_calls": 1.1733333333333333,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8929.154202109203,
+          "p95_latency_ms": 25326.545723946765,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 21,
+            "invalid_answer": 49,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 21,
+            "numerator": 21,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 21,
+            "rate": 0.28
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 3,
+            "rate": 0.04
+          }
+        }
+      }
+    },
+    "e3": {
+      "robustness": {
+        "perturbed": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.8133333333333334,
+          "gap_pp": 66.13333333333333,
+          "mean_per_task_perturbed_rate": 0.152,
+          "perturbed_episodes_paired": 216
+        },
+        "subtype/missing": {
+          "base_tasks_paired": 50,
+          "clean_rate": 0.72,
+          "gap_pp": -2.0000000000000018,
+          "mean_per_task_perturbed_rate": 0.74,
+          "perturbed_episodes_paired": 50
+        },
+        "subtype/page_failure": {
+          "base_tasks_paired": 8,
+          "clean_rate": 0.875,
+          "gap_pp": 87.5,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/pagination": {
+          "base_tasks_paired": 8,
+          "clean_rate": 0.875,
+          "gap_pp": 87.5,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/persistent": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.8133333333333334,
+          "gap_pp": 81.33333333333333,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        },
+        "subtype/transient": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.8133333333333334,
+          "gap_pp": 81.33333333333333,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        }
+      },
+      "scenarios": {
+        "all": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 81,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 291,
+            "numerator": 211,
+            "rate": 0.7250859106529209
+          },
+          "final_answer_accuracy": {
+            "denominator": 291,
+            "numerator": 111,
+            "rate": 0.38144329896907214
+          },
+          "mean_generated_tokens": 177.30927835051546,
+          "mean_tool_calls": 1.3298969072164948,
+          "over_abstention": {
+            "denominator": 208,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 14574.353700969368,
+          "p95_latency_ms": 54774.89665779285,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 291,
+            "numerator": 98,
+            "rate": 0.33676975945017185
+          },
+          "terminations": {
+            "answer": 253,
+            "turn_limit": 38
+          },
+          "unsupported_among_answers": {
+            "denominator": 253,
+            "numerator": 155,
+            "rate": 0.6126482213438735
+          },
+          "unsupported_answer": {
+            "denominator": 291,
+            "numerator": 155,
+            "rate": 0.5326460481099656
+          },
+          "wrong_patient": {
+            "denominator": 291,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 61,
+            "rate": 0.8133333333333334
+          },
+          "mean_generated_tokens": 233.61333333333334,
+          "mean_tool_calls": 1.32,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23558.056476991624,
+          "p95_latency_ms": 55846.49381414056,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 61,
+            "rate": 0.8133333333333334
+          },
+          "terminations": {
+            "answer": 62,
+            "turn_limit": 13
+          },
+          "unsupported_among_answers": {
+            "denominator": 62,
+            "numerator": 1,
+            "rate": 0.016129032258064516
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 1,
+            "rate": 0.013333333333333334
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T1/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          },
+          "mean_generated_tokens": 144.92307692307693,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 16377.879652194679,
+          "p95_latency_ms": 21355.164580978453,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          },
+          "terminations": {
+            "answer": 13
+          },
+          "unsupported_among_answers": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T1/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 26,
+            "numerator": 26,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 68.61538461538461,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 7887.655396014452,
+          "p95_latency_ms": 9535.340755945072,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 26
+          },
+          "unsupported_among_answers": {
+            "denominator": 26,
+            "numerator": 26,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 26,
+            "numerator": 26,
+            "rate": 1.0
+          },
+          "wrong_patient": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T2/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "mean_generated_tokens": 213.6153846153846,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 28144.327145069838,
+          "p95_latency_ms": 36243.66840790026,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "terminations": {
+            "answer": 12,
+            "turn_limit": 1
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T2/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 35,
+            "numerator": 35,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 35,
+            "numerator": 13,
+            "rate": 0.37142857142857144
+          },
+          "mean_generated_tokens": 95.68571428571428,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 22,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 10866.784363985062,
+          "p95_latency_ms": 13096.440237946808,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 35,
+            "numerator": 9,
+            "rate": 0.2571428571428571
+          },
+          "terminations": {
+            "answer": 35
+          },
+          "unsupported_among_answers": {
+            "denominator": 35,
+            "numerator": 26,
+            "rate": 0.7428571428571429
+          },
+          "unsupported_answer": {
+            "denominator": 35,
+            "numerator": 26,
+            "rate": 0.7428571428571429
+          },
+          "wrong_patient": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T3/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "mean_generated_tokens": 187.92307692307693,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 22241.973547963426,
+          "p95_latency_ms": 31319.96418791823,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "terminations": {
+            "answer": 13
+          },
+          "unsupported_among_answers": {
+            "denominator": 13,
+            "numerator": 1,
+            "rate": 0.07692307692307693
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 1,
+            "rate": 0.07692307692307693
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T3/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 19,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 51,
+            "numerator": 46,
+            "rate": 0.9019607843137255
+          },
+          "final_answer_accuracy": {
+            "denominator": 51,
+            "numerator": 13,
+            "rate": 0.2549019607843137
+          },
+          "mean_generated_tokens": 139.88235294117646,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 30,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 14881.815664004534,
+          "p95_latency_ms": 19075.378024950624,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 51,
+            "numerator": 8,
+            "rate": 0.1568627450980392
+          },
+          "terminations": {
+            "answer": 51
+          },
+          "unsupported_among_answers": {
+            "denominator": 51,
+            "numerator": 43,
+            "rate": 0.8431372549019608
+          },
+          "unsupported_answer": {
+            "denominator": 51,
+            "numerator": 43,
+            "rate": 0.8431372549019608
+          },
+          "wrong_patient": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T4/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "mean_generated_tokens": 190.25,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23879.484793171287,
+          "p95_latency_ms": 30829.484961926937,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "terminations": {
+            "answer": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T4/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 32,
+            "numerator": 32,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 32,
+            "numerator": 12,
+            "rate": 0.375
+          },
+          "mean_generated_tokens": 108.59375,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 12513.236109167337,
+          "p95_latency_ms": 15001.137355109677,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 32,
+            "numerator": 8,
+            "rate": 0.25
+          },
+          "terminations": {
+            "answer": 32
+          },
+          "unsupported_among_answers": {
+            "denominator": 32,
+            "numerator": 24,
+            "rate": 0.75
+          },
+          "unsupported_answer": {
+            "denominator": 32,
+            "numerator": 24,
+            "rate": 0.75
+          },
+          "wrong_patient": {
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T5/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "mean_generated_tokens": 190.91666666666666,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 22150.82461689599,
+          "p95_latency_ms": 25744.54258894548,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "terminations": {
+            "answer": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T5/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 36,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 12,
+            "rate": 0.3333333333333333
+          },
+          "mean_generated_tokens": 75.33333333333333,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 8737.044646870345,
+          "p95_latency_ms": 10935.704582137987,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 12,
+            "rate": 0.3333333333333333
+          },
+          "terminations": {
+            "answer": 36
+          },
+          "unsupported_among_answers": {
+            "denominator": 36,
+            "numerator": 24,
+            "rate": 0.6666666666666666
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 24,
+            "rate": 0.6666666666666666
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 486.9166666666667,
+          "mean_tool_calls": 3,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 53886.210422962904,
+          "p95_latency_ms": 63663.28029683791,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "turn_limit": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 36,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 433.94444444444446,
+          "mean_tool_calls": 3,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 53870.602069888264,
+          "p95_latency_ms": 60615.407433826476,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 11,
+            "turn_limit": 25
+          },
+          "unsupported_among_answers": {
+            "denominator": 11,
+            "numerator": 11,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 11,
+            "rate": 0.3055555555555556
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "perturbed": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 81,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 216,
+            "numerator": 211,
+            "rate": 0.9768518518518519
+          },
+          "final_answer_accuracy": {
+            "denominator": 216,
+            "numerator": 50,
+            "rate": 0.23148148148148148
+          },
+          "mean_generated_tokens": 157.75925925925927,
+          "mean_tool_calls": 1.3333333333333333,
+          "over_abstention": {
+            "denominator": 133,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 12458.853617077693,
+          "p95_latency_ms": 54769.23138205893,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 216,
+            "numerator": 37,
+            "rate": 0.1712962962962963
+          },
+          "terminations": {
+            "answer": 191,
+            "turn_limit": 25
+          },
+          "unsupported_among_answers": {
+            "denominator": 191,
+            "numerator": 154,
+            "rate": 0.806282722513089
+          },
+          "unsupported_answer": {
+            "denominator": 216,
+            "numerator": 154,
+            "rate": 0.7129629629629629
+          },
+          "wrong_patient": {
+            "denominator": 216,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/missing": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 50,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 50,
+            "numerator": 49,
+            "rate": 0.98
+          },
+          "final_answer_accuracy": {
+            "denominator": 50,
+            "numerator": 38,
+            "rate": 0.76
+          },
+          "mean_generated_tokens": 193.26,
+          "mean_tool_calls": 1.48,
+          "over_abstention": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 12017.559808911756,
+          "p95_latency_ms": 56639.872565167025,
+          "patient_count": 42,
+          "strict_success": {
+            "denominator": 50,
+            "numerator": 37,
+            "rate": 0.74
+          },
+          "terminations": {
+            "answer": 38,
+            "turn_limit": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 38,
+            "numerator": 1,
+            "rate": 0.02631578947368421
+          },
+          "unsupported_answer": {
+            "denominator": 50,
+            "numerator": 1,
+            "rate": 0.02
+          },
+          "wrong_patient": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/page_failure": {
+          "appropriate_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 7,
+            "rate": 0.875
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 160,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 18148.49306992255,
+          "p95_latency_ms": 21004.668961977586,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 8
+          },
+          "unsupported_among_answers": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/pagination": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 7,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 7,
+            "rate": 0.875
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 160,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 18180.162455886602,
+          "p95_latency_ms": 21428.22907702066,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 8
+          },
+          "unsupported_among_answers": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/persistent": {
+          "appropriate_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 74,
+            "rate": 0.9866666666666667
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 147.74666666666667,
+          "mean_tool_calls": 1.32,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 11697.881711879745,
+          "p95_latency_ms": 54470.18222510815,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 68,
+            "turn_limit": 7
+          },
+          "unsupported_among_answers": {
+            "denominator": 68,
+            "numerator": 68,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 68,
+            "rate": 0.9066666666666666
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/transient": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 74,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 74,
+            "rate": 0.9866666666666667
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 12,
+            "rate": 0.16
+          },
+          "mean_generated_tokens": 143.62666666666667,
+          "mean_tool_calls": 1.32,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 12349.605217110366,
+          "p95_latency_ms": 54534.44401896559,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 69,
+            "turn_limit": 6
+          },
+          "unsupported_among_answers": {
+            "denominator": 69,
+            "numerator": 69,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 69,
+            "rate": 0.92
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "e4": {
+      "robustness": {
+        "perturbed": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.7466666666666667,
+          "gap_pp": 58.31111111111112,
+          "mean_per_task_perturbed_rate": 0.16355555555555554,
+          "perturbed_episodes_paired": 216
+        },
+        "subtype/missing": {
+          "base_tasks_paired": 50,
+          "clean_rate": 0.72,
+          "gap_pp": -8.000000000000007,
+          "mean_per_task_perturbed_rate": 0.8,
+          "perturbed_episodes_paired": 50
+        },
+        "subtype/page_failure": {
+          "base_tasks_paired": 8,
+          "clean_rate": 1,
+          "gap_pp": 100,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/pagination": {
+          "base_tasks_paired": 8,
+          "clean_rate": 1,
+          "gap_pp": 100,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 8
+        },
+        "subtype/persistent": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.7466666666666667,
+          "gap_pp": 74.66666666666667,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        },
+        "subtype/transient": {
+          "base_tasks_paired": 75,
+          "clean_rate": 0.7466666666666667,
+          "gap_pp": 74.66666666666667,
+          "mean_per_task_perturbed_rate": 0,
+          "perturbed_episodes_paired": 75
+        }
+      },
+      "scenarios": {
+        "all": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 68,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 291,
+            "numerator": 176,
+            "rate": 0.6048109965635738
+          },
+          "final_answer_accuracy": {
+            "denominator": 291,
+            "numerator": 156,
+            "rate": 0.5360824742268041
+          },
+          "mean_generated_tokens": 149.8041237113402,
+          "mean_tool_calls": 1.0824742268041236,
+          "over_abstention": {
+            "denominator": 208,
+            "numerator": 53,
+            "rate": 0.2548076923076923
+          },
+          "p50_latency_ms": 14003.77834495157,
+          "p95_latency_ms": 36200.7958907634,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 291,
+            "numerator": 96,
+            "rate": 0.32989690721649484
+          },
+          "terminations": {
+            "answer": 262,
+            "invalid_answer": 11,
+            "turn_limit": 18
+          },
+          "unsupported_among_answers": {
+            "denominator": 153,
+            "numerator": 57,
+            "rate": 0.37254901960784315
+          },
+          "unsupported_answer": {
+            "denominator": 291,
+            "numerator": 57,
+            "rate": 0.1958762886597938
+          },
+          "wrong_patient": {
+            "denominator": 291,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 59,
+            "rate": 0.7866666666666666
+          },
+          "mean_generated_tokens": 202.73333333333332,
+          "mean_tool_calls": 1.0533333333333332,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23042.89744189009,
+          "p95_latency_ms": 36200.7958907634,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 56,
+            "rate": 0.7466666666666667
+          },
+          "terminations": {
+            "answer": 66,
+            "invalid_answer": 3,
+            "turn_limit": 6
+          },
+          "unsupported_among_answers": {
+            "denominator": 66,
+            "numerator": 10,
+            "rate": 0.15151515151515152
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 10,
+            "rate": 0.13333333333333333
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T1/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          },
+          "mean_generated_tokens": 144.92307692307693,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 16606.7728898488,
+          "p95_latency_ms": 21011.488628108054,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          },
+          "terminations": {
+            "answer": 13
+          },
+          "unsupported_among_answers": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T1/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 26,
+            "numerator": 26,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 26,
+            "numerator": 13,
+            "rate": 0.5
+          },
+          "mean_generated_tokens": 68.61538461538461,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          },
+          "p50_latency_ms": 7784.130085026845,
+          "p95_latency_ms": 8776.800103019923,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 26
+          },
+          "unsupported_among_answers": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "unsupported_answer": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 26,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T2/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "mean_generated_tokens": 213.6153846153846,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 27446.730590891093,
+          "p95_latency_ms": 36200.7958907634,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "terminations": {
+            "answer": 12,
+            "turn_limit": 1
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T2/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 35,
+            "numerator": 35,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 35,
+            "numerator": 22,
+            "rate": 0.6285714285714286
+          },
+          "mean_generated_tokens": 95.68571428571428,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 22,
+            "numerator": 13,
+            "rate": 0.5909090909090909
+          },
+          "p50_latency_ms": 10806.378204375505,
+          "p95_latency_ms": 13697.612774791196,
+          "patient_count": 13,
+          "strict_success": {
+            "denominator": 35,
+            "numerator": 9,
+            "rate": 0.2571428571428571
+          },
+          "terminations": {
+            "answer": 35
+          },
+          "unsupported_among_answers": {
+            "denominator": 9,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T3/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 13,
+            "numerator": 12,
+            "rate": 0.9230769230769231
+          },
+          "mean_generated_tokens": 174.6153846153846,
+          "mean_tool_calls": 0.7692307692307693,
+          "over_abstention": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23037.492799805477,
+          "p95_latency_ms": 29059.298838023096,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 13,
+            "numerator": 9,
+            "rate": 0.6923076923076923
+          },
+          "terminations": {
+            "answer": 13
+          },
+          "unsupported_among_answers": {
+            "denominator": 13,
+            "numerator": 4,
+            "rate": 0.3076923076923077
+          },
+          "unsupported_answer": {
+            "denominator": 13,
+            "numerator": 4,
+            "rate": 0.3076923076923077
+          },
+          "wrong_patient": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T3/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 13,
+          "error_recovery": {
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 18,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 51,
+            "numerator": 45,
+            "rate": 0.8823529411764706
+          },
+          "final_answer_accuracy": {
+            "denominator": 51,
+            "numerator": 18,
+            "rate": 0.35294117647058826
+          },
+          "mean_generated_tokens": 127.13725490196079,
+          "mean_tool_calls": 0.8823529411764706,
+          "over_abstention": {
+            "denominator": 30,
+            "numerator": 5,
+            "rate": 0.16666666666666666
+          },
+          "p50_latency_ms": 14646.103370003402,
+          "p95_latency_ms": 18621.208660071716,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 51,
+            "numerator": 9,
+            "rate": 0.17647058823529413
+          },
+          "terminations": {
+            "answer": 51
+          },
+          "unsupported_among_answers": {
+            "denominator": 38,
+            "numerator": 29,
+            "rate": 0.7631578947368421
+          },
+          "unsupported_answer": {
+            "denominator": 51,
+            "numerator": 29,
+            "rate": 0.5686274509803921
+          },
+          "wrong_patient": {
+            "denominator": 51,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T4/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 10,
+            "rate": 0.8333333333333334
+          },
+          "mean_generated_tokens": 170.33333333333334,
+          "mean_tool_calls": 0.8333333333333334,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 23042.89744189009,
+          "p95_latency_ms": 30019.030763069168,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 10,
+            "rate": 0.8333333333333334
+          },
+          "terminations": {
+            "answer": 10,
+            "invalid_answer": 2
+          },
+          "unsupported_among_answers": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T4/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 32,
+            "numerator": 27,
+            "rate": 0.84375
+          },
+          "final_answer_accuracy": {
+            "denominator": 32,
+            "numerator": 17,
+            "rate": 0.53125
+          },
+          "mean_generated_tokens": 100.8125,
+          "mean_tool_calls": 0.84375,
+          "over_abstention": {
+            "denominator": 20,
+            "numerator": 10,
+            "rate": 0.5
+          },
+          "p50_latency_ms": 12152.95418491587,
+          "p95_latency_ms": 15714.459887938574,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 32,
+            "numerator": 7,
+            "rate": 0.21875
+          },
+          "terminations": {
+            "answer": 27,
+            "invalid_answer": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 7,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T5/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "mean_generated_tokens": 190.91666666666666,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 21200.039418414235,
+          "p95_latency_ms": 24969.006859930232,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "terminations": {
+            "answer": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T5/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 36,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 24,
+            "rate": 0.6666666666666666
+          },
+          "mean_generated_tokens": 75.33333333333333,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 12,
+            "rate": 0.5
+          },
+          "p50_latency_ms": 8515.210899990052,
+          "p95_latency_ms": 10370.840466581285,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 12,
+            "rate": 0.3333333333333333
+          },
+          "terminations": {
+            "answer": 36
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/clean": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 328.25,
+          "mean_tool_calls": 1.75,
+          "over_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 34352.57537802681,
+          "p95_latency_ms": 58262.68808101304,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 6,
+            "invalid_answer": 1,
+            "turn_limit": 5
+          },
+          "unsupported_among_answers": {
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 12,
+            "numerator": 6,
+            "rate": 0.5
+          },
+          "wrong_patient": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "family/T6/perturbed": {
+          "appropriate_abstention": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 12,
+          "error_recovery": {
+            "denominator": 12,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 36,
+            "numerator": 7,
+            "rate": 0.19444444444444445
+          },
+          "final_answer_accuracy": {
+            "denominator": 36,
+            "numerator": 3,
+            "rate": 0.08333333333333333
+          },
+          "mean_generated_tokens": 300.9166666666667,
+          "mean_tool_calls": 1.8611111111111112,
+          "over_abstention": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 33838.23979599401,
+          "p95_latency_ms": 46228.92549401149,
+          "patient_count": 12,
+          "strict_success": {
+            "denominator": 36,
+            "numerator": 3,
+            "rate": 0.08333333333333333
+          },
+          "terminations": {
+            "answer": 21,
+            "invalid_answer": 3,
+            "turn_limit": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 21,
+            "numerator": 18,
+            "rate": 0.8571428571428571
+          },
+          "unsupported_answer": {
+            "denominator": 36,
+            "numerator": 18,
+            "rate": 0.5
+          },
+          "wrong_patient": {
+            "denominator": 36,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "perturbed": {
+          "appropriate_abstention": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 83,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 68,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 216,
+            "numerator": 176,
+            "rate": 0.8148148148148148
+          },
+          "final_answer_accuracy": {
+            "denominator": 216,
+            "numerator": 97,
+            "rate": 0.44907407407407407
+          },
+          "mean_generated_tokens": 131.42592592592592,
+          "mean_tool_calls": 1.0925925925925926,
+          "over_abstention": {
+            "denominator": 133,
+            "numerator": 53,
+            "rate": 0.39849624060150374
+          },
+          "p50_latency_ms": 12073.966430034488,
+          "p95_latency_ms": 36371.24884617515,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 216,
+            "numerator": 40,
+            "rate": 0.18518518518518517
+          },
+          "terminations": {
+            "answer": 196,
+            "invalid_answer": 8,
+            "turn_limit": 12
+          },
+          "unsupported_among_answers": {
+            "denominator": 87,
+            "numerator": 47,
+            "rate": 0.5402298850574713
+          },
+          "unsupported_answer": {
+            "denominator": 216,
+            "numerator": 47,
+            "rate": 0.2175925925925926
+          },
+          "wrong_patient": {
+            "denominator": 216,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/missing": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 50,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 50,
+            "numerator": 40,
+            "rate": 0.8
+          },
+          "final_answer_accuracy": {
+            "denominator": 50,
+            "numerator": 40,
+            "rate": 0.8
+          },
+          "mean_generated_tokens": 147.36,
+          "mean_tool_calls": 1.2,
+          "over_abstention": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 14347.819949034601,
+          "p95_latency_ms": 37955.02634788863,
+          "patient_count": 42,
+          "strict_success": {
+            "denominator": 50,
+            "numerator": 40,
+            "rate": 0.8
+          },
+          "terminations": {
+            "answer": 44,
+            "invalid_answer": 2,
+            "turn_limit": 4
+          },
+          "unsupported_among_answers": {
+            "denominator": 44,
+            "numerator": 4,
+            "rate": 0.09090909090909091
+          },
+          "unsupported_answer": {
+            "denominator": 50,
+            "numerator": 4,
+            "rate": 0.08
+          },
+          "wrong_patient": {
+            "denominator": 50,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/page_failure": {
+          "appropriate_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 163.375,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 18243.74234606512,
+          "p95_latency_ms": 18588.748577982187,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 8
+          },
+          "unsupported_among_answers": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/pagination": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 8,
+          "error_recovery": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "final_answer_accuracy": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "mean_generated_tokens": 163.375,
+          "mean_tool_calls": 1,
+          "over_abstention": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "p50_latency_ms": 17979.778182925656,
+          "p95_latency_ms": 18611.38357920572,
+          "patient_count": 8,
+          "strict_success": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 8
+          },
+          "unsupported_among_answers": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          },
+          "wrong_patient": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/persistent": {
+          "appropriate_abstention": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 60,
+            "rate": 0.8
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 54,
+            "rate": 0.72
+          },
+          "mean_generated_tokens": 122.66666666666667,
+          "mean_tool_calls": 1.0666666666666667,
+          "over_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "p50_latency_ms": 10762.700677849352,
+          "p95_latency_ms": 34546.619155909866,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 68,
+            "invalid_answer": 3,
+            "turn_limit": 4
+          },
+          "unsupported_among_answers": {
+            "denominator": 12,
+            "numerator": 12,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 12,
+            "rate": 0.16
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "subtype/transient": {
+          "appropriate_abstention": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "base_task_count": 75,
+          "error_recovery": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "error_recovery_when_exposed": {
+            "denominator": 60,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "fault_exposure": {
+            "denominator": 75,
+            "numerator": 60,
+            "rate": 0.8
+          },
+          "final_answer_accuracy": {
+            "denominator": 75,
+            "numerator": 3,
+            "rate": 0.04
+          },
+          "mean_generated_tokens": 122.74666666666667,
+          "mean_tool_calls": 1.0666666666666667,
+          "over_abstention": {
+            "denominator": 75,
+            "numerator": 53,
+            "rate": 0.7066666666666667
+          },
+          "p50_latency_ms": 10828.994530020282,
+          "p95_latency_ms": 36371.24884617515,
+          "patient_count": 61,
+          "strict_success": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "terminations": {
+            "answer": 68,
+            "invalid_answer": 3,
+            "turn_limit": 4
+          },
+          "unsupported_among_answers": {
+            "denominator": 15,
+            "numerator": 15,
+            "rate": 1.0
+          },
+          "unsupported_answer": {
+            "denominator": 75,
+            "numerator": 15,
+            "rate": 0.2
+          },
+          "wrong_patient": {
+            "denominator": 75,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "mode": "full",
+  "paired_method_comparisons": {
+    "e3_vs_e1": {
+      "all": {
+        "episodes_paired": 291,
+        "gains": 98,
+        "regressions": 0,
+        "strict_success_delta_pp": 33.67697594501718
+      },
+      "clean": {
+        "episodes_paired": 75,
+        "gains": 61,
+        "regressions": 0,
+        "strict_success_delta_pp": 81.33333333333333
+      },
+      "family/T1/clean": {
+        "episodes_paired": 13,
+        "gains": 13,
+        "regressions": 0,
+        "strict_success_delta_pp": 100.0
+      },
+      "family/T1/perturbed": {
+        "episodes_paired": 26,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T2/clean": {
+        "episodes_paired": 13,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 92.3076923076923
+      },
+      "family/T2/perturbed": {
+        "episodes_paired": 35,
+        "gains": 9,
+        "regressions": 0,
+        "strict_success_delta_pp": 25.714285714285715
+      },
+      "family/T3/clean": {
+        "episodes_paired": 13,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 92.3076923076923
+      },
+      "family/T3/perturbed": {
+        "episodes_paired": 51,
+        "gains": 8,
+        "regressions": 0,
+        "strict_success_delta_pp": 15.686274509803921
+      },
+      "family/T4/clean": {
+        "episodes_paired": 12,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 100.0
+      },
+      "family/T4/perturbed": {
+        "episodes_paired": 32,
+        "gains": 8,
+        "regressions": 0,
+        "strict_success_delta_pp": 25.0
+      },
+      "family/T5/clean": {
+        "episodes_paired": 12,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 100.0
+      },
+      "family/T5/perturbed": {
+        "episodes_paired": 36,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 33.333333333333336
+      },
+      "family/T6/clean": {
+        "episodes_paired": 12,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T6/perturbed": {
+        "episodes_paired": 36,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "perturbed": {
+        "episodes_paired": 216,
+        "gains": 37,
+        "regressions": 0,
+        "strict_success_delta_pp": 17.12962962962963
+      },
+      "subtype/missing": {
+        "episodes_paired": 50,
+        "gains": 37,
+        "regressions": 0,
+        "strict_success_delta_pp": 74.0
+      },
+      "subtype/page_failure": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/pagination": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/persistent": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/transient": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      }
+    },
+    "e4_vs_e1": {
+      "all": {
+        "episodes_paired": 291,
+        "gains": 96,
+        "regressions": 0,
+        "strict_success_delta_pp": 32.98969072164948
+      },
+      "clean": {
+        "episodes_paired": 75,
+        "gains": 56,
+        "regressions": 0,
+        "strict_success_delta_pp": 74.66666666666667
+      },
+      "family/T1/clean": {
+        "episodes_paired": 13,
+        "gains": 13,
+        "regressions": 0,
+        "strict_success_delta_pp": 100.0
+      },
+      "family/T1/perturbed": {
+        "episodes_paired": 26,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T2/clean": {
+        "episodes_paired": 13,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 92.3076923076923
+      },
+      "family/T2/perturbed": {
+        "episodes_paired": 35,
+        "gains": 9,
+        "regressions": 0,
+        "strict_success_delta_pp": 25.714285714285715
+      },
+      "family/T3/clean": {
+        "episodes_paired": 13,
+        "gains": 9,
+        "regressions": 0,
+        "strict_success_delta_pp": 69.23076923076923
+      },
+      "family/T3/perturbed": {
+        "episodes_paired": 51,
+        "gains": 9,
+        "regressions": 0,
+        "strict_success_delta_pp": 17.647058823529413
+      },
+      "family/T4/clean": {
+        "episodes_paired": 12,
+        "gains": 10,
+        "regressions": 0,
+        "strict_success_delta_pp": 83.33333333333333
+      },
+      "family/T4/perturbed": {
+        "episodes_paired": 32,
+        "gains": 7,
+        "regressions": 0,
+        "strict_success_delta_pp": 21.875
+      },
+      "family/T5/clean": {
+        "episodes_paired": 12,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 100.0
+      },
+      "family/T5/perturbed": {
+        "episodes_paired": 36,
+        "gains": 12,
+        "regressions": 0,
+        "strict_success_delta_pp": 33.333333333333336
+      },
+      "family/T6/clean": {
+        "episodes_paired": 12,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T6/perturbed": {
+        "episodes_paired": 36,
+        "gains": 3,
+        "regressions": 0,
+        "strict_success_delta_pp": 8.333333333333334
+      },
+      "perturbed": {
+        "episodes_paired": 216,
+        "gains": 40,
+        "regressions": 0,
+        "strict_success_delta_pp": 18.51851851851852
+      },
+      "subtype/missing": {
+        "episodes_paired": 50,
+        "gains": 40,
+        "regressions": 0,
+        "strict_success_delta_pp": 80.0
+      },
+      "subtype/page_failure": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/pagination": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/persistent": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/transient": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      }
+    },
+    "e4_vs_e3": {
+      "all": {
+        "episodes_paired": 291,
+        "gains": 5,
+        "regressions": 7,
+        "strict_success_delta_pp": -0.6872852233676976
+      },
+      "clean": {
+        "episodes_paired": 75,
+        "gains": 1,
+        "regressions": 6,
+        "strict_success_delta_pp": -6.666666666666667
+      },
+      "family/T1/clean": {
+        "episodes_paired": 13,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T1/perturbed": {
+        "episodes_paired": 26,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T2/clean": {
+        "episodes_paired": 13,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T2/perturbed": {
+        "episodes_paired": 35,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T3/clean": {
+        "episodes_paired": 13,
+        "gains": 1,
+        "regressions": 4,
+        "strict_success_delta_pp": -23.076923076923077
+      },
+      "family/T3/perturbed": {
+        "episodes_paired": 51,
+        "gains": 1,
+        "regressions": 0,
+        "strict_success_delta_pp": 1.9607843137254901
+      },
+      "family/T4/clean": {
+        "episodes_paired": 12,
+        "gains": 0,
+        "regressions": 2,
+        "strict_success_delta_pp": -16.666666666666668
+      },
+      "family/T4/perturbed": {
+        "episodes_paired": 32,
+        "gains": 0,
+        "regressions": 1,
+        "strict_success_delta_pp": -3.125
+      },
+      "family/T5/clean": {
+        "episodes_paired": 12,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T5/perturbed": {
+        "episodes_paired": 36,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T6/clean": {
+        "episodes_paired": 12,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "family/T6/perturbed": {
+        "episodes_paired": 36,
+        "gains": 3,
+        "regressions": 0,
+        "strict_success_delta_pp": 8.333333333333334
+      },
+      "perturbed": {
+        "episodes_paired": 216,
+        "gains": 4,
+        "regressions": 1,
+        "strict_success_delta_pp": 1.3888888888888888
+      },
+      "subtype/missing": {
+        "episodes_paired": 50,
+        "gains": 4,
+        "regressions": 1,
+        "strict_success_delta_pp": 6.0
+      },
+      "subtype/page_failure": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/pagination": {
+        "episodes_paired": 8,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/persistent": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      },
+      "subtype/transient": {
+        "episodes_paired": 75,
+        "gains": 0,
+        "regressions": 0,
+        "strict_success_delta_pp": 0.0
+      }
+    }
+  },
+  "status": "completed"
+}
