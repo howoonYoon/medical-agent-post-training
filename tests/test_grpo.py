@@ -157,6 +157,23 @@ class GRPOTests(unittest.TestCase):
             self.assertTrue(torch.equal(model.reference, torch.zeros_like(model.reference)))
             self.assertFalse(model.reference.requires_grad)
 
+        transient = next(case for case in self.cases if case.scenario.subtype == "transient"
+                         and len(case.task.queries) == 1 and not case.task.no_result)
+        recovered, calls = self._teacher(transient)
+        texts.update({3: calls[0].text, 4: json.dumps(recovered)})
+        model = Policy()
+        model.actions = iter([3, 5, 3, 4, 5])
+        trainer = GroupTrainer(model, Tokenizer(), [model.policy], knobs, "bf16")
+        collection = trainer.collect_recovery(self.index, [transient], count=1)
+        state = collection["states"][transient.scenario.episode_id]
+        self.assertTrue(state["trace"][0]["response"]["retryable"])
+        self.assertFalse(state["source_rollout"]["strict_success"])
+        report = trainer.step(self.index, [transient], "e6", recovery_states=collection["states"])
+        self.assertEqual(report["groups"][0]["strict_successes"], 1)
+        self.assertEqual(report["groups"][0]["fault_exposures"], 2)
+        self.assertEqual(report["generated_tokens"], 6)
+        self.assertFalse(model.reference.requires_grad)
+
 
 if __name__ == "__main__":
     unittest.main()
