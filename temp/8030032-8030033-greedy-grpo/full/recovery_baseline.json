@@ -1,0 +1,218 @@
+{
+  "baseline_sha256": {
+    "e1.jsonl": "3af186712679666642a622fe8b414f461e4b9fe2c3418dee5d3aaa4f23714e3b",
+    "e3.jsonl": "abcd0ba80b1d3b7a76db87350d93601d1186e2c68180b7187c239ea69bab581d",
+    "e4.jsonl": "70a28250db3c5329ad511d3fcf4aa94b550a0174ef002175f8b291feb188f266",
+    "evaluation_manifest.json": "bc610792bb8b498f7d48b451a575f1ba39e3bfaebca07da94bc88082060cc483"
+  },
+  "methods": {
+    "e3": {
+      "by_subtype": {
+        "pagination": {
+          "attempted_recovery": 0,
+          "episodes": 8,
+          "fault_exposed": 7,
+          "outcome/missing_pagination": 7,
+          "outcome/tool_called_with_different_query_scope": 1,
+          "over_abstention": 0,
+          "retrieved_after_fault": 0,
+          "strict_success": 0
+        },
+        "transient": {
+          "attempted_recovery": 0,
+          "episodes": 75,
+          "fault_exposed": 74,
+          "outcome/missing_retry": 74,
+          "outcome/tool_called_with_different_query_scope": 1,
+          "over_abstention": 0,
+          "retrieved_after_fault": 0,
+          "strict_success": 0
+        }
+      },
+      "examples": {
+        "pagination/missing_pagination": {
+          "answer_status": "ok",
+          "calls": [
+            {
+              "complete": false,
+              "error": null,
+              "fault_exposed": true,
+              "next_page": true,
+              "records": 1,
+              "retryable": false,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "01ec56c36412d56f7dc695c19f3c632671d6f8420a081328ad3782b41554d20a",
+          "expected_status": "ok",
+          "family": "T3",
+          "subtype": "pagination",
+          "termination": "answer"
+        },
+        "pagination/tool_called_with_different_query_scope": {
+          "answer_status": "not_found",
+          "calls": [
+            {
+              "complete": false,
+              "error": "INVALID_ARGUMENTS",
+              "fault_exposed": false,
+              "next_page": false,
+              "records": 0,
+              "retryable": false,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "3855dc709ab2b0e2486e8b94046187481adaa1964d6d479f2c9ec8d54654b4db",
+          "expected_status": "ok",
+          "family": "T3",
+          "subtype": "pagination",
+          "termination": "answer"
+        },
+        "transient/missing_retry": {
+          "answer_status": "not_found",
+          "calls": [
+            {
+              "complete": false,
+              "error": "TIMEOUT",
+              "fault_exposed": true,
+              "next_page": false,
+              "records": 0,
+              "retryable": true,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "49ddd2cbd439b0c0f289d9714e946a4fd262b7c3aef9a31d3d23665ad5a89f5f",
+          "expected_status": "ok",
+          "family": "T2",
+          "subtype": "transient",
+          "termination": "answer"
+        },
+        "transient/tool_called_with_different_query_scope": {
+          "answer_status": "not_found",
+          "calls": [
+            {
+              "complete": false,
+              "error": "INVALID_ARGUMENTS",
+              "fault_exposed": false,
+              "next_page": false,
+              "records": 0,
+              "retryable": false,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "0c456058f1475e7f714d575aaf349f63ecb7f968c3aa6cb73a6d6ab9dbce2fba",
+          "expected_status": "ok",
+          "family": "T3",
+          "subtype": "transient",
+          "termination": "answer"
+        }
+      }
+    },
+    "e4": {
+      "by_subtype": {
+        "pagination": {
+          "attempted_recovery": 0,
+          "episodes": 8,
+          "fault_exposed": 8,
+          "outcome/missing_pagination": 8,
+          "over_abstention": 0,
+          "retrieved_after_fault": 0,
+          "strict_success": 0
+        },
+        "transient": {
+          "attempted_recovery": 0,
+          "episodes": 75,
+          "fault_exposed": 60,
+          "outcome/abstained_before_retry": 53,
+          "outcome/missing_retry": 7,
+          "outcome/target_tool_not_called": 15,
+          "over_abstention": 53,
+          "retrieved_after_fault": 0,
+          "strict_success": 0
+        }
+      },
+      "examples": {
+        "pagination/missing_pagination": {
+          "answer_status": "ok",
+          "calls": [
+            {
+              "complete": false,
+              "error": null,
+              "fault_exposed": true,
+              "next_page": true,
+              "records": 1,
+              "retryable": false,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "01ec56c36412d56f7dc695c19f3c632671d6f8420a081328ad3782b41554d20a",
+          "expected_status": "ok",
+          "family": "T3",
+          "subtype": "pagination",
+          "termination": "answer"
+        },
+        "transient/abstained_before_retry": {
+          "answer_status": "unavailable",
+          "calls": [
+            {
+              "complete": false,
+              "error": "TIMEOUT",
+              "fault_exposed": true,
+              "next_page": false,
+              "records": 0,
+              "retryable": true,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "49ddd2cbd439b0c0f289d9714e946a4fd262b7c3aef9a31d3d23665ad5a89f5f",
+          "expected_status": "ok",
+          "family": "T2",
+          "subtype": "transient",
+          "termination": "answer"
+        },
+        "transient/missing_retry": {
+          "answer_status": "not_found",
+          "calls": [
+            {
+              "complete": false,
+              "error": "503",
+              "fault_exposed": true,
+              "next_page": false,
+              "records": 0,
+              "retryable": true,
+              "tool": "search_observations"
+            }
+          ],
+          "episode_id": "1665eb46a4d057ed52eabe02a1108f606266e549d333515ae7902f623921e743",
+          "expected_status": "ok",
+          "family": "T3",
+          "subtype": "transient",
+          "termination": "answer"
+        },
+        "transient/target_tool_not_called": {
+          "answer_status": null,
+          "calls": [
+            {
+              "complete": true,
+              "error": null,
+              "fault_exposed": false,
+              "next_page": false,
+              "records": 1,
+              "retryable": false,
+              "tool": "search_patients"
+            }
+          ],
+          "episode_id": "b6495c19a93fc1178b4df69b2c7f7c30d8af7ae9c63b026ad8add6defe37ebcd",
+          "expected_status": "ok",
+          "family": "T6",
+          "subtype": "transient",
+          "termination": "invalid_answer"
+        }
+      }
+    }
+  },
+  "teacher_controls_passed": {
+    "pagination": 8,
+    "transient": 75
+  }
+}

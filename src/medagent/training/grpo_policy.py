@@ -6,7 +6,8 @@ import math
 
 import torch
 
-from medagent.evaluation.rollout import CONTEXT_TOKENS, Generation, run_episode
+from medagent.evaluation.rollout import CONTEXT_TOKENS, TOTAL_TOKENS, Generation, run_episode
+from medagent.fhir.failures import MAX_CALLS
 from medagent.training.collator import render
 from medagent.training.grpo_rewards import reward_signals
 from medagent.training.model import load_base
@@ -74,11 +75,18 @@ class GroupTrainer:
                                            use_cache=True, eos_token_id=tokenizer.eos_token_id,
                                            pad_token_id=tokenizer.pad_token_id)
 
-    def _sample(self, index, case):
+    def _sample(self, index, case, *, prefix=(), observed=None):
         turns = []
+        replay = iter(prefix)
 
         @torch.no_grad()
         def generate(messages, tools, max_new_tokens):
+            saved = next(replay, None)
+            if saved is not None:
+                turn = Generation(**saved)
+                if turn.stop != "eos" or not 0 < turn.tokens <= max_new_tokens:
+                    raise ValueError("recovery prefix exceeds the original generation budget")
+                return turn
             prompt = render(self.tokenizer, messages, tools, generation=True)
             inputs = self.tokenizer(prompt, add_special_tokens=False, return_tensors="pt")
             length = inputs["input_ids"].shape[1]
@@ -93,9 +101,44 @@ class GroupTrainer:
             ended = bool(len(tokens) and tokens[-1].item() == self.tokenizer.eos_token_id)
             decoded = self.tokenizer.decode(tokens[:-1] if ended else tokens, skip_special_tokens=False)
             stop = "eos" if ended else "context_limit" if available < max_new_tokens else "turn_limit"
-            return Generation(decoded, len(tokens), stop)
+            turn = Generation(decoded, len(tokens), stop)
+            if observed is not None:
+                observed.append({"text": turn.text, "tokens": turn.tokens, "stop": turn.stop})
+            return turn
 
         return run_episode(index, case, generate), turns
+
+    def collect_recovery(self, index, cases, count):
+        self.model.eval()
+        states = {}
+        attempts = generated_tokens = 0
+        for case in cases:
+            if case.task.split != "train":
+                raise ValueError("recovery collection requires train cases")
+            if case.metadata["recoverable"] is not True:
+                continue
+            observed = []
+            rollout, _ = self._sample(index, case, observed=observed)
+            attempts += 1
+            generated_tokens += rollout["generated_tokens"]
+            if rollout["strict_success"]:
+                continue
+            for i, call in enumerate(rollout["trace"], start=1):
+                response = call["response"]
+                if not (call["fault_exposed"] and (response["retryable"] or response["next_cursor"])):
+                    continue
+                if i < MAX_CALLS and sum(turn["tokens"] for turn in observed[:i]) < TOTAL_TOKENS:
+                    states[case.scenario.episode_id] = {
+                        "prefix": observed[:i], "trace": rollout["trace"][:i],
+                        "subtype": case.scenario.subtype, "source_termination": rollout["termination"],
+                        "source_rollout": rollout,
+                    }
+                break
+            if len(states) == count:
+                break
+        if len(states) < count:
+            raise ValueError(f"E4 yielded {len(states)} usable failure states from {attempts} train rollouts, expected {count}")
+        return {"states": states, "attempts": attempts, "generated_tokens": generated_tokens}
 
     def _log_probs(self, turn):
         ids = turn.ids.to(self.model.device)
@@ -106,12 +149,18 @@ class GroupTrainer:
         targets = ids[:, -turn.generated:]
         return logits.gather(-1, targets.unsqueeze(-1)).squeeze(-1) - logits.logsumexp(dim=-1)
 
-    def step(self, index, cases, experiment):
+    def step(self, index, cases, experiment, recovery_states=None):
         self.model.eval()
         groups = []
         turns = []
         for case in cases:
-            samples = [self._sample(index, case) for _ in range(self.group_size)]
+            if recovery_states is None:
+                samples = [self._sample(index, case) for _ in range(self.group_size)]
+            else:
+                state = recovery_states[case.scenario.episode_id]
+                samples = [self._sample(index, case, prefix=state["prefix"]) for _ in range(self.group_size)]
+                if any(rollout["trace"][:len(state["trace"])] != state["trace"] for rollout, _ in samples):
+                    raise ValueError("recovery prefix did not restore the recorded FHIR state")
             signals = [reward_signals(case, rollout) for rollout, _ in samples]
             rewards = torch.tensor([signal.score(experiment) for signal in signals], device=self.model.device)
             advantages = group_advantages(rewards)
@@ -121,6 +170,7 @@ class GroupTrainer:
                 "episode_id": case.scenario.episode_id, "subtype": case.scenario.subtype,
                 "rewards": rewards.tolist(), "reward_std": rewards.std(unbiased=False).item(),
                 "strict_successes": sum(rollout["strict_success"] for rollout, _ in samples),
+                "fault_exposures": sum(rollout["fault_exposed"] for rollout, _ in samples),
                 "terminations": [rollout["termination"] for rollout, _ in samples],
                 "signals": {name: sum(getattr(signal, name) for signal in signals) / self.group_size
                             for name in signals[0].__dataclass_fields__},

@@ -85,7 +85,8 @@ def _restore(trainer, checkpoint):
     return state["initial_parameter_sha256"], state["metrics"]
 
 
-def _fit(args, run, index, cases, model_path, config, precision, dtype, e4, tokenizer, started, experiment):
+def _fit(args, run, index, cases, model_path, config, precision, dtype, e4, tokenizer, started, experiment,
+         recovery_states=None):
     import torch
 
     from medagent.training.grpo_policy import GroupTrainer, load_policy, parameter_sha256
@@ -119,7 +120,10 @@ def _fit(args, run, index, cases, model_path, config, precision, dtype, e4, toke
             return "paused"
         offset = len(metrics) * args.prompts_per_step
         selected = [cases[i % len(cases)] for i in range(offset, offset + args.prompts_per_step)]
-        metrics.append({"step": len(metrics) + 1, **trainer.step(index, selected, experiment)})
+        step_started = monotonic()
+        reward = "e6" if experiment in ("e6-pilot-control", "e6-recovery") else experiment
+        update = trainer.step(index, selected, reward, recovery_states=recovery_states)
+        metrics.append({"step": len(metrics) + 1, **update, "update_seconds": monotonic() - step_started})
         _print({"event": "optimizer_step", "experiment": experiment, **metrics[-1]})
         if len(metrics) % args.save_steps == 0 or len(metrics) == args.steps:
             checkpoint = _save_checkpoint(run, trainer, initial_hash, metrics)
@@ -137,11 +141,52 @@ def _fit(args, run, index, cases, model_path, config, precision, dtype, e4, toke
               "optimizer_steps": len(metrics), "lora_weights_updated": updated, "groups_with_reward_variance": signal_groups,
               "peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(),
               "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
+              "update_seconds": sum(item.get("update_seconds", 0) for item in metrics),
+              "generated_tokens": sum(item["generated_tokens"] for item in metrics),
               "adapter": str(adapter) if adapter else None}
     atomic_json(run / "metrics.json", metrics)
     atomic_json(manifest_path, result)
     _print(result)
     return result["status"]
+
+
+def _recovery_cohort(output, args, manifest, index, cases, model_path, config, precision, dtype, e4, tokenizer):
+    import torch
+
+    from medagent.training.grpo_policy import GroupTrainer, load_policy
+
+    path = output / "recovery_collection.json"
+    identity = stable_id(manifest)
+    if path.exists():
+        collection = read_json(path)
+        if collection["identity"] != identity:
+            raise ValueError("recovery collection provenance does not match this pilot")
+    else:
+        torch.manual_seed(args.seed)
+        torch.cuda.reset_peak_memory_stats()
+        started = monotonic()
+        model, policy = load_policy(model_path, config, dtype, e4, e4)
+        trainer = GroupTrainer(model, tokenizer, policy, args, precision)
+        collection = trainer.collect_recovery(index, cases, args.steps * args.prompts_per_step)
+        collection.update({"identity": identity, "episode_ids": list(collection["states"]),
+                           "collection_seconds": monotonic() - started,
+                           "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved()})
+        atomic_json(path, collection)
+        del trainer, model, policy
+        gc.collect()
+        torch.cuda.empty_cache()
+    by_id = {case.scenario.episode_id: case for case in cases}
+    ids = collection["episode_ids"]
+    if (len(ids) != args.steps * args.prompts_per_step or len(set(ids)) != len(ids)
+            or set(ids) != collection["states"].keys()
+            or any(key not in by_id or by_id[key].task.split != "train" for key in ids)):
+        raise ValueError("recovery collection is incomplete or leaves the train cohort")
+    metrics = {key: value for key, value in collection.items() if key not in {"states", "identity"}}
+    metrics["fault_counts"] = dict(Counter(state["subtype"] for state in collection["states"].values()))
+    atomic_json(output / "recovery_collection_metrics.json", metrics)
+    _print({"event": "recovery_collection", "states": len(ids), "attempts": metrics["attempts"],
+            "fault_counts": metrics["fault_counts"]})
+    return [by_id[key] for key in ids], collection["states"]
 
 
 def _run(args):
@@ -179,21 +224,30 @@ def _run(args):
     })
     output = args.output_dir.resolve()
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
-    methods = ("e5", "e6") if args.experiment == "both" else (args.experiment,)
+    if args.experiment == "recovery-pilot":
+        methods = ("e6-pilot-control", "e6-recovery")
+        manifest["experiment"] = args.experiment
+    else:
+        methods = ("e5", "e6") if args.experiment == "both" else (args.experiment,)
     with lock_run(output):
         manifest_file = output / "comparison_manifest.json"
         if manifest_file.exists():
             if read_json(manifest_file) != manifest:
                 raise ValueError("GRPO comparison settings changed; resume with the same configuration and GPU")
-        elif any((output / method).exists() for method in ("e5", "e6")):
+        elif any((output / method).exists() for method in ("e5", "e6", "e6-pilot-control", "e6-recovery")):
             raise ValueError("existing GRPO results lack a comparison manifest")
         else:
             atomic_json(manifest_file, manifest)
         tokenizer = load_tokenizer(model_path)
+        recovery_states = None
+        if args.experiment == "recovery-pilot":
+            cases, recovery_states = _recovery_cohort(output, args, manifest, index, cases, model_path, config,
+                                                      precision, dtype, e4, tokenizer)
         statuses = {}
         for experiment in methods:
             statuses[experiment] = _fit(args, output / experiment, index, cases, model_path, config,
-                                        precision, dtype, e4, tokenizer, started, experiment)
+                                        precision, dtype, e4, tokenizer, started, experiment,
+                                        recovery_states=recovery_states if experiment == "e6-recovery" else None)
             gc.collect()
             torch.cuda.empty_cache()
             if statuses[experiment] == "paused":
@@ -210,7 +264,7 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/failure_sft.yaml"))
     parser.add_argument("--model-report", type=Path)
     parser.add_argument("--e4-run-id", default="8030033")
-    parser.add_argument("--experiment", choices=("e5", "e6", "both"), default="both")
+    parser.add_argument("--experiment", choices=("e5", "e6", "both", "recovery-pilot"), default="both")
     parser.add_argument("--episodes", type=int, default=180)
     parser.add_argument("--steps", type=int, default=25)
     parser.add_argument("--save-steps", type=int, default=5)
@@ -230,6 +284,8 @@ def main():
             or args.seed < 0 or not all(map(math.isfinite, numeric))
             or args.learning_rate <= 0 or args.temperature <= 0 or args.beta < 0):
         parser.error("invalid GRPO run settings")
+    if args.experiment == "recovery-pilot" and args.steps * args.prompts_per_step > args.episodes:
+        parser.error("recovery pilot needs at least one train candidate per prompt position")
     try:
         return _run(args)
     except (OSError, ValueError, RuntimeError) as error:

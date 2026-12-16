@@ -44,7 +44,7 @@ def _adapters(args, training, model_path, dataset_sha):
     return adapters, provenance
 
 
-def _grpo_adapters(path, e4, model_revision, dataset_sha, ids):
+def _grpo_adapters(path, e4, model_revision, dataset_sha, ids, *, methods=("e5", "e6")):
     comparison_path = path / "comparison_manifest.json"
     comparison = read_json(comparison_path)
     expected = {"e4_run_id": e4["run_id"], "e4_run_sha256": e4["training_manifest_sha256"],
@@ -57,7 +57,17 @@ def _grpo_adapters(path, e4, model_revision, dataset_sha, ids):
     if len(set(trained)) != len(trained) or len(trained) != comparison["episode_count"] or not set(ids).isdisjoint(trained):
         raise ValueError("GRPO train cohort is inconsistent or intersects validation")
     adapters, provenance = {}, {}
-    for method in ("e5", "e6"):
+    collection_path = None
+    if "e6-recovery" in methods:
+        collection_path = path / "recovery_collection_metrics.json"
+        collection = read_json(collection_path)
+        selected = collection["episode_ids"]
+        settings = comparison["settings"]
+        if (comparison.get("experiment") != "recovery-pilot" or not set(selected) <= set(trained)
+                or len(set(selected)) != settings["steps"] * settings["prompts_per_step"]
+                or len(selected) != len(set(selected))):
+            raise ValueError("matched recovery pilot cohort is inconsistent")
+    for method in methods:
         manifest_path = path / method / "run_manifest.json"
         manifest = read_json(manifest_path)
         adapter = (path / method / "adapter").resolve()
@@ -73,10 +83,12 @@ def _grpo_adapters(path, e4, model_revision, dataset_sha, ids):
             "adapter_sha256": {name: sha256_file(adapter / name)
                                for name in ("adapter_config.json", "adapter_model.safetensors")},
         }
+        if collection_path is not None:
+            provenance[method]["recovery_collection_sha256"] = sha256_file(collection_path)
     return adapters, provenance
 
 
-def _baseline_rows(path, ids, dataset_sha):
+def _baseline_rows(path, ids, dataset_sha, methods=("e1", "e3", "e4")):
     manifest_path = path / "evaluation_manifest.json"
     manifest = read_json(manifest_path)
     expected = {"mode": "full", "dataset_manifest_sha256": dataset_sha, "cohort_sha256": stable_id(ids),
@@ -85,7 +97,7 @@ def _baseline_rows(path, ids, dataset_sha):
         raise ValueError("saved baseline does not match the frozen greedy validation cohort")
     results = {}
     hashes = {"evaluation_manifest.json": sha256_file(manifest_path)}
-    for method in ("e1", "e3", "e4"):
+    for method in methods:
         file = path / f"{method}.jsonl"
         with file.open(encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream]
@@ -98,7 +110,7 @@ def _baseline_rows(path, ids, dataset_sha):
 
 def _check_baseline_settings(baseline, provenance):
     differences = sorted(key for key, value in baseline.items()
-                         if key not in {"code_sha256", "adapter_runs"} and provenance.get(key) != value)
+                         if key not in {"code_sha256", "adapter_runs", "baseline_sha256"} and provenance.get(key) != value)
     for method, record in baseline["adapter_runs"].items():
         if provenance["adapter_runs"].get(method) != record:
             differences.append(f"adapter_runs.{method}")
@@ -170,6 +182,16 @@ def _run(args):
     if args.grpo_dir:
         adapters, grpo = _grpo_adapters(args.grpo_dir, provenance["e4"], training["model_revision"], dataset_sha, ids)
         provenance.update(grpo)
+    prior = None
+    if args.recovery_dir:
+        prior, prior_rows, prior_hashes = _baseline_rows(args.prior_grpo_dir, ids, dataset_sha, ("e5", "e6"))
+        if prior.get("baseline_sha256") != baseline_hashes:
+            raise ValueError("prior E5/E6 evaluation used a different E1/E3/E4 baseline")
+        results.update(prior_rows)
+        baseline_hashes.update({f"prior_grpo/{key}": value for key, value in prior_hashes.items()})
+        adapters, pilot = _grpo_adapters(args.recovery_dir, provenance["e4"], training["model_revision"],
+                                         dataset_sha, ids, methods=("e6-pilot-control", "e6-recovery"))
+        provenance.update(pilot)
     if args.preflight:
         print(json.dumps({"status": "preflight_ok", "mode": args.mode, "episodes_per_method": len(cases),
                           "subtypes": sorted({case.scenario.subtype for case in cases}), "methods": list(adapters),
@@ -200,6 +222,8 @@ def _run(args):
     if baseline:
         _check_baseline_settings(baseline, provenance)
         provenance["baseline_sha256"] = baseline_hashes
+    if prior:
+        _check_baseline_settings(prior, provenance)
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
     with lock_run(output):
         manifest_file = output / "evaluation_manifest.json"
@@ -272,10 +296,17 @@ def main():
     parser.add_argument("--preflight", action="store_true", help="Verify inputs and adapter provenance without loading CUDA")
     parser.add_argument("--baseline-dir", type=Path, help="Completed E1/E3/E4 greedy run to pair with E5/E6")
     parser.add_argument("--grpo-dir", type=Path, help="Completed matched E5/E6 training run")
+    parser.add_argument("--recovery-dir", type=Path, help="Completed matched recovery pilot training run")
+    parser.add_argument("--prior-grpo-dir", type=Path, help="Completed E5/E6 greedy validation to reuse")
     parser.add_argument("--audit-only", action="store_true", help="Replay baseline recovery traces on CPU")
     args = parser.parse_args()
     if args.expected_count < 1 or args.time_budget_seconds < 1:
         parser.error("expected count and time budget must be positive")
+    if args.recovery_dir or args.prior_grpo_dir:
+        if not (args.recovery_dir and args.prior_grpo_dir and args.grpo_dir):
+            parser.error("recovery evaluation requires --recovery-dir, --prior-grpo-dir, and --grpo-dir")
+        if args.output_dir.resolve() == args.prior_grpo_dir.resolve():
+            parser.error("use a separate output directory for the recovery evaluation")
     if args.grpo_dir or args.audit_only or args.baseline_dir:
         if args.mode != "full" or not args.baseline_dir or bool(args.grpo_dir) == args.audit_only:
             parser.error("use full mode and --baseline-dir with either --grpo-dir or --audit-only")

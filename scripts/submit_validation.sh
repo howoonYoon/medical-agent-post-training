@@ -7,10 +7,10 @@
 #$ -l h_rt=05:30:00
 set -euo pipefail
 
-mode=${1:?Use smoke, full, grpo or audit}
+mode=${1:?Use smoke, full, grpo, audit or recovery-pilot}
 case "$mode" in
-  smoke|full|grpo|audit) ;;
-  *) printf 'Use smoke, full, grpo or audit\n' >&2; exit 2 ;;
+  smoke|full|grpo|audit|recovery-pilot) ;;
+  *) printf 'Use smoke, full, grpo, audit or recovery-pilot\n' >&2; exit 2 ;;
 esac
 
 cd "${MEDAGENT_REPO:-${SGE_O_WORKDIR:-$PWD}}"
@@ -27,14 +27,19 @@ baseline_id="${EVAL_BASELINE_ID:-$e3_run-$e4_run-greedy}"
 eval_id=$baseline_id
 eval_mode=$mode
 extra=()
-if [[ $mode == grpo || $mode == audit ]]; then
+if [[ $mode == grpo || $mode == audit || $mode == recovery-pilot ]]; then
   eval_id="$baseline_id-grpo"
   eval_mode=full
   extra+=(--baseline-dir "$base/runs/validation/$baseline_id/full")
-  if [[ $mode == grpo ]]; then
+  if [[ $mode != audit ]]; then
     extra+=(--grpo-dir "${EVAL_GRPO_DIR:-$base/runs/grpo/$e4_run/train}")
   else
     extra+=(--audit-only)
+  fi
+  if [[ $mode == recovery-pilot ]]; then
+    extra+=(--prior-grpo-dir "${EVAL_PRIOR_GRPO_DIR:-$base/runs/validation/$eval_id/full}"
+            --recovery-dir "${EVAL_RECOVERY_DIR:-$base/runs/grpo/$e4_run/recovery-pilot}")
+    eval_id="$baseline_id-recovery-pilot"
   fi
 fi
 eval_id="${EVAL_RUN_ID:-$eval_id}"
